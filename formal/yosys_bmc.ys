@@ -1,0 +1,19 @@
+read_verilog /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/LAB_APB_UART/rtl/*.v
+prep -top tt_um_hust_apb_uart -flatten
+async2sync
+design -stash gold
+
+read_liberty -ignore_miss_func /home/skun/eda/pdks/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/LAB_APB_UART/layout/final/nl/tt_um_hust_apb_uart.nl.v
+delete t:sky130_fd_sc_hd__fill_* t:sky130_fd_sc_hd__decap_* t:sky130_fd_sc_hd__tap* t:sky130_fd_sc_hd__diode_*
+prep -top tt_um_hust_apb_uart -flatten
+async2sync
+design -stash gate
+
+design -copy-from gold -as gold tt_um_hust_apb_uart
+design -copy-from gate -as gate tt_um_hust_apb_uart
+miter -equiv -flatten -ignore_gold_x -make_outputs gold gate miter
+prep -top miter
+opt_clean
+# Prove equivalence assuming 1-cycle reset at t=0 (rst_n=0 at step 1, then unconstrained) for 15 cycles
+sat -verify -prove trigger 0 -seq 15 -set-at 1 in_rst_n 0 -show-ports miter

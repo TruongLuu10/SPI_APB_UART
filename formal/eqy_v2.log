@@ -1,0 +1,163 @@
+EQY 22:21:11 [b4_equiv_v2] read_gold: starting process "yosys -ql b4_equiv_v2/gold.log b4_equiv_v2/gold.ys"
+EQY 22:21:12 [b4_equiv_v2] read_gold: finished (returncode=0)
+EQY 22:21:12 [b4_equiv_v2] read_gate: starting process "yosys -ql b4_equiv_v2/gate.log b4_equiv_v2/gate.ys"
+EQY 22:21:13 [b4_equiv_v2] read_gate: finished (returncode=0)
+EQY 22:21:13 [b4_equiv_v2] combine: starting process "yosys -ql b4_equiv_v2/combine.log b4_equiv_v2/combine.ys"
+EQY 22:21:14 [b4_equiv_v2] combine: finished (returncode=0)
+EQY 22:21:14 [b4_equiv_v2] partition: starting process "cd b4_equiv_v2; yosys -ql partition.log partition.ys"
+EQY 22:21:20 [b4_equiv_v2] partition: finished (returncode=0)
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.6 contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.6 contains 26 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.5 contains 47 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.4 contains 45 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.3 contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.3 contains 3 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.2 contains 3 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.2 contains 1 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.1 contains 4 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.uo_out.1 contains 1 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_spi2apb.u_datapath.apb_error contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_spi2apb.u_datapath.apb_error contains 17 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_fsm.done_value contains 8 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.tick_cnt.0 contains 12 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_stop2 contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_len.0 contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.bit_idx.0 contains 3 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.shift_reg.1 contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_enabled contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_bit contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.first_bit contains 11 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_fsm.state.0 contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.tick_cnt.0 contains 8 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_par_type contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_len.0 contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.bit_idx.0 contains 6 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.stop2_enabled contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.parity_enabled contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.commit_data contains 2 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.tx_launch_pending contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.tx_launch_pending contains 15 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.soft_rst_cnt.0 contains 6 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_rxdata.0 contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_rxdata.0 contains 33 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_ier.0 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_ier.0 contains 15 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.overrun contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.overrun contains 33 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.frame_err contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.frame_err contains 33 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_dis contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_dis contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.7 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.7 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.6 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.6 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.5 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.5 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.4 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.4 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.3 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.3 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.2 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.2 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.1 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.1 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.0 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.0 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.stop_bits contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.stop_bits contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.start_tx contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.start_tx contains 15 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_frame_err contains 1 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_dis contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_dis contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.masked_rx_data.0 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.masked_rx_data.0 contains 1 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_busy contains 12 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_type contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_type contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_en contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_en contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.9 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.9 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.8 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.8 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.7 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.7 contains 23 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.6 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.6 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.5 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.5 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.4 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.4 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.3 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.3 contains 23 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.2 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.2 contains 23 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.1 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.1 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.11 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.11 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.10 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.10 contains 22 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.0 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.0 contains 23 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.3 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.3 contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.2 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.2 contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.1 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.1 contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0 contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1 contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0 contains 2 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0 contains 21 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.tx_done contains 3 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.tx_done contains 1 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.spi_miso contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.spi_miso contains 3 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.rx_done contains 13 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.rts_n contains 1 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.rts_n contains 6 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.pwdata.8 contains 3 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.pwdata.8 contains 3 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.parity_err contains 15 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.paddr.5 contains 6 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.paddr.4 contains 6 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.paddr.3 contains 6 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.paddr.2 contains 6 unused gate inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.irq contains 20 unused gold inputs.
+EQY 22:21:20 [b4_equiv_v2] Warning: Partition tt_um_hust_apb_uart.irq contains 1 unused gate inputs.
+EQY 22:21:24 [b4_equiv_v2] run: starting process "make -C b4_equiv_v2 -f strategies.mk"
+EQY 22:21:24 [b4_equiv_v2] run: make: Entering directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/b4_verification/eqy_b4_v2/b4_equiv_v2'
+EQY 22:21:24 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.irq'..
+EQY 22:21:24 [b4_equiv_v2] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.irq' using strategy 'sat'
+EQY 22:21:24 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.2'..
+EQY 22:21:25 [b4_equiv_v2] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.2' using strategy 'sat'
+EQY 22:21:25 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.3'..
+EQY 22:21:25 [b4_equiv_v2] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.3' using strategy 'sat'
+EQY 22:21:25 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.4'..
+EQY 22:21:25 [b4_equiv_v2] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.4' using strategy 'sat'
+EQY 22:21:25 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.5'..
+EQY 22:21:25 [b4_equiv_v2] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.5' using strategy 'sat'
+EQY 22:21:25 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.parity_err'..
+EQY 22:21:26 [b4_equiv_v2] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.parity_err' using strategy 'sat'
+EQY 22:21:26 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.penable'..
+EQY 22:21:26 [b4_equiv_v2] run: Proved equivalence of partition 'tt_um_hust_apb_uart.penable' using strategy 'sat'
+EQY 22:21:26 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.psel'..
+EQY 22:21:26 [b4_equiv_v2] run: Proved equivalence of partition 'tt_um_hust_apb_uart.psel' using strategy 'sat'
+EQY 22:21:26 [b4_equiv_v2] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.pwdata.8'..
+EQY 22:21:39 [b4_equiv_v2] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.pwdata.8' using strategy 'sat'
+EQY 22:21:39 [b4_equiv_v2] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.pwdata.8'..
+EQY 22:21:43 [b4_equiv_v2] run: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+EQY 22:21:43 [b4_equiv_v2] run: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 22:21:43 [b4_equiv_v2] run: engine_0 (abc pdr) returned FAIL
+EQY 22:21:43 [b4_equiv_v2] run: engine_0 did not produce any traces
+EQY 22:21:43 [b4_equiv_v2] run: Execution of strategy 'pdr' on partition 'tt_um_hust_apb_uart.pwdata.8' encountered an error.
+EQY 22:21:43 [b4_equiv_v2] run: More details can be found in 'b4_equiv_v2/strategies/tt_um_hust_apb_uart.pwdata.8/pdr/tt_um_hust_apb_uart.pwdata.8/logfile.txt'.
+EQY 22:21:43 [b4_equiv_v2] run: make: *** [strategies.mk:1506: strategies/tt_um_hust_apb_uart.pwdata.8/pdr/status] Error 1
+EQY 22:21:43 [b4_equiv_v2] run: make: Leaving directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/b4_verification/eqy_b4_v2/b4_equiv_v2'
+EQY 22:21:43 [b4_equiv_v2] run: finished (returncode=2)
+ERROR: A problem occurred during equivalence check.

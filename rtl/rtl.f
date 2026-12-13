@@ -1,0 +1,14 @@
+apb_regs.v
+apb_uart.v
+apb_uart_core.v
+baud_gen.v
+spi2apb.v
+spi_datapath.v
+spi_fsm.v
+tt_um_hust_apb_uart.v
+uart_rx.v
+uart_rx_datapath.v
+uart_rx_fsm.v
+uart_tx.v
+uart_tx_datapath.v
+uart_tx_fsm.v

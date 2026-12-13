@@ -1,0 +1,37 @@
+[options]
+mode prove
+depth 30
+timeout 120
+
+[engines]
+abc pdr
+
+[script]
+read_verilog /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/LAB_APB_UART/rtl/*.v
+prep -top tt_um_hust_apb_uart -flatten
+async2sync
+design -stash gold
+
+read_liberty -ignore_miss_func /home/skun/eda/pdks/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/LAB_APB_UART/layout/final/nl/tt_um_hust_apb_uart.nl.v
+delete t:sky130_fd_sc_hd__fill_* t:sky130_fd_sc_hd__decap_* t:sky130_fd_sc_hd__tap* t:sky130_fd_sc_hd__diode_*
+prep -top tt_um_hust_apb_uart -flatten
+async2sync
+opt -fast
+design -stash gate
+
+design -copy-from gold -as gold tt_um_hust_apb_uart
+design -copy-from gate -as gate tt_um_hust_apb_uart
+miter -equiv -flatten -ignore_gold_x -make_outputs gold gate miter
+read_verilog -sv <<EOT
+module top(input wire clk, input wire rst_n, input wire [7:0] ui_in, input wire [7:0] uio_in, input wire ena);
+  reg init_done = 1'b0;
+  always @(posedge clk) init_done <= 1'b1;
+  always @* if (!init_done) assume (!rst_n);
+  wire trigger;
+  miter u_m(.in_clk(clk), .in_rst_n(rst_n), .in_ui_in(ui_in), .in_uio_in(uio_in), .in_ena(ena), .trigger(trigger));
+  always @* assert (!trigger);
+endmodule
+EOT
+prep -top top
+opt_clean

@@ -1,0 +1,17 @@
+# Simulator & build artifacts
+work/
+work_*/
+tmp_wlf/
+*.wlf
+*.ucdb
+*.vcd
+*.vvp
+transcript
+modelsim.ini
+vsim.wlf
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
