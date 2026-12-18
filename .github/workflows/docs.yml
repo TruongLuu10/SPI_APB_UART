@@ -1,0 +1,32 @@
+name: Design documentation
+on:
+  push:
+    paths: ['README.md', 'docs/**', '.github/workflows/docs.yml']
+  pull_request:
+    paths: ['README.md', 'docs/**', '.github/workflows/docs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y pandoc
+      - name: Render design and verification plans
+        run: |
+          mkdir -p build/docs/dv_plans
+          cp docs/*.html build/docs/
+          for source in README.md docs/dv_plans/*.md; do
+            target=${source#docs/}
+            pandoc -f gfm -s --toc -M title="$(basename "$source" .md)" \
+              "$source" -o "build/docs/${target%.md}.html"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-docs
+          path: build/docs/
+          retention-days: 14
