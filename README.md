@@ -21,9 +21,11 @@ Xem [các lần chạy](https://github.com/TruongLuu10/SPI_APB_UART/actions) và
 
 | Workflow | Khi chạy | Nội dung |
 |---|---|---|
-| Tiny Tapeout RTL | Push, pull request hoặc thủ công | Verilator, tổng hợp Yosys và 7 testbench Icarus. Lưu log và VCD cho baud generator, SPI bridge và wrapper trong 7 ngày. |
+| Tiny Tapeout RTL | Push, pull request hoặc thủ công | Verilator, tổng hợp Yosys, kiểm tra cấu trúc CDC/reset và 9 testbench Icarus, gồm kiểm thử reset và baud tối đa. Lưu log và VCD trong 7 ngày. |
 | SKY130 GDS | Push thay đổi RTL, cấu hình layout, SDC, workflow GDS, script kiểm tra chỉ số hoặc chạy thủ công | LibreLane tạo macro mới trong `layout/runs/ci`. Lưu GDS, LEF, metrics, báo cáo STA và log trong 14 ngày. |
 | Design documentation | Thay đổi README, docs, workflow tài liệu hoặc chạy thủ công | Dựng HTML bằng Pandoc và lưu gói tài liệu trong 14 ngày. |
+
+Bản sửa RX/reset dùng thanh ghi Verilog thông thường, không thêm thuộc tính `async_reg`. Xem [báo cáo kiểm thử và PPA flat sau sửa CDC/reset](docs/CDC_RESET_VERIFICATION_REPORT.md) và [bằng chứng kết quả](docs/results/cdc_reset_flat). Phần triển khai 5 hard macro đã dừng; kết quả trong báo cáo này thuộc bản flat.
 
 Chạy lại từ thư mục gốc trên Linux với Bash, Icarus Verilog, Verilator và Yosys.
 
@@ -32,6 +34,8 @@ bash ci/check.sh lint
 for file in dv/unit_tb/*_tb.v; do
   bash ci/check.sh "$(basename "$file" .v)" || exit 1
 done
+bash ci/check.sh cdc_reset_tb
+bash ci/check.sh uart_max_baud_tb
 ```
 
 Kết quả nằm trong `build/ci/`. Mỗi bài mô phỏng phải kết thúc trong 600 giây, trả mã thành công và in đúng tổng kết PASS. Để thử đường báo lỗi, chạy `bash ci/check.sh spi2apb_tb +INJECT_FAILURE` và kiểm tra mã thoát khác 0. Lint bỏ qua hai nhóm cảnh báo `PINCONNECTEMPTY` và `UNUSEDSIGNAL`.

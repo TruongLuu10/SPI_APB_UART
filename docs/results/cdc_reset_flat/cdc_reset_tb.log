@@ -1,0 +1,2 @@
+CDC_RESET_SUMMARY checks=20 errors=0
+dv/unit_tb/cdc_reset_tb.sv:85: $finish called at 37017000 (1ps)

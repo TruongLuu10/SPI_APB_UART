@@ -12,6 +12,7 @@ OUT=ROOT/'build/ci/cdc_reset_validation'
 OUT.mkdir(parents=True,exist_ok=True)
 INI=OUT/'modelsim.ini'
 RTL=[ROOT/'rtl'/s.strip() for s in (ROOT/'rtl/rtl.f').read_text().splitlines() if s.strip()]
+RTL_SHA256={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in RTL}
 RTL_FINGERPRINT=hashlib.sha256(b''.join(hashlib.sha256(f.read_bytes()).digest() for f in RTL)).hexdigest()
 
 def command(args,folder,log,timeout=240):
@@ -106,7 +107,7 @@ def main():
             return row
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             for row in pool.map(run_case,jobs):results.append(row)
-    summary={'rtl_sha256':{str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in RTL},
+    summary={'rtl_sha256':RTL_SHA256,
         'external_suite_supplied':bool(args.official_suite and not args.unit_only),'suite_scope':'local supplied public/encrypted-hidden suite; not the instructor grading service','functional_covergroups_enabled':not args.no_functional_coverage,'results':results,
         'total':len(results),'passed':sum(r['status']=='PASS' for r in results),'failed':sum(r['status']!='PASS' for r in results)}
     (OUT/'regression_summary.json').write_text(json.dumps(summary,indent=2))

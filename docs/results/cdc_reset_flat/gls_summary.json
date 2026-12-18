@@ -1,0 +1,54 @@
+{
+  "run_dir": "E:\\Lab_EDABK\\TKS_slide\\APB_UART_FINAL\\tt_um_hust_apb_uart_github\\build\\ci\\github_actions\\50329297928\\sky130-macro\\layout\\runs\\ci",
+  "results": [
+    {
+      "pvt": "tt",
+      "mode": "-sdftyp",
+      "status": "PASS",
+      "checks": 16,
+      "timing_checks": 2178,
+      "timing_violations": 0,
+      "sdf_sha256": "5691e10b6e9beec709018338c870f4c2cb7cf27255488c08d0494181ef7e9c4b",
+      "warning_codes": [
+        "vsim-SDF-16107"
+      ],
+      "warning_count": 17,
+      "unexpected_warning_codes": []
+    },
+    {
+      "pvt": "ss",
+      "mode": "-sdfmax",
+      "status": "PASS",
+      "checks": 16,
+      "timing_checks": 2178,
+      "timing_violations": 0,
+      "sdf_sha256": "b1e4a4a46c7064801f0ab0c8e17e41b7cd0f96efd55d459b4c707a949413a533",
+      "warning_codes": [
+        "vsim-SDF-16107",
+        "vsim-SDF-3438"
+      ],
+      "warning_count": 18,
+      "unexpected_warning_codes": []
+    },
+    {
+      "pvt": "ff",
+      "mode": "-sdfmin",
+      "status": "PASS",
+      "checks": 16,
+      "timing_checks": 2178,
+      "timing_violations": 0,
+      "sdf_sha256": "212b2daad98f908874da4cd99810d2334e724876e927cd46a584f6ead0a16001",
+      "warning_codes": [
+        "vsim-SDF-16107"
+      ],
+      "warning_count": 17,
+      "unexpected_warning_codes": []
+    }
+  ],
+  "source_sha256": {
+    "E:\\Lab_EDABK\\TKS_slide\\APB_UART_FINAL\\LAB_APB_UART\\dv\\gls_sdf\\pdk_v\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Lab_EDABK\\TKS_slide\\APB_UART_FINAL\\LAB_APB_UART\\dv\\gls_sdf\\pdk_v\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Lab_EDABK\\TKS_slide\\APB_UART_FINAL\\tt_um_hust_apb_uart_github\\build\\ci\\github_actions\\50329297928\\sky130-macro\\layout\\runs\\ci\\final\\nl\\tt_um_hust_apb_uart.nl.v": "f960deb172f3573d62486016cb511e3bd28a5b4dd4ce01fae30ed5e1fc7eca9a",
+    "E:\\Lab_EDABK\\TKS_slide\\APB_UART_FINAL\\tt_um_hust_apb_uart_github\\dv\\gls_sdf\\tb_b4_gls.sv": "5a6cb94a0618d4f92daf3d299dc39157d8984b34e9acea3d67b3dcc69773494d"
+  }
+}

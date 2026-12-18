@@ -1,0 +1,20 @@
+{
+  "rc": "nom",
+  "pvt": "ss_100C_1v60",
+  "returncode": 0,
+  "errors": [],
+  "complete": true,
+  "setup_25MHz_ns": 29.0890466614538,
+  "hold_25MHz_ns": 0.8622693358945439,
+  "sta_version": "2.7.0",
+  "setup_limit_period_ns": 10.911526489257813,
+  "setup_limit_MHz": 91.64620559593386,
+  "setup_limit_ws_ns": 0.0005702105615741364,
+  "setup_limit_hold_ws_ns": 0.8622693358945439,
+  "internal_mW": 0.29282012799999996,
+  "switching_mW": 0.09835592209999999,
+  "leakage_mW": 0.00880632979,
+  "total_mW": 0.399982382,
+  "pulse_checks_pass": true,
+  "drv_25MHz_pass": true
+}

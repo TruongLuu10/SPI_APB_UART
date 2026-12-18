@@ -1,0 +1,10 @@
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 23:19:08 on Dec 18,2026
+vlog -sv -work work E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/dv/gls_sdf/tb_b4_gls.sv 
+** Note: (vlog-220) 'D:/Quartus/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+-- Compiling module tb_b4_gls
+
+Top level modules:
+	tb_b4_gls
+End time: 23:19:08 on Dec 18,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

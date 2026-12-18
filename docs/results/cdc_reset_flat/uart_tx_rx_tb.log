@@ -1,0 +1,95 @@
+
+==================================================================
+   STARTING UART TX & UART RX VERIFICATION (DV PLAN v2.2)         
+==================================================================
+
+--- PART 1: UART_TX VERIFICATION ---
+
+[TC_TX_01] Reset & Mức giữ tx_done liên tục...
+  -> [PASS]  & tx_done level
+
+[TC_TX_02] Khung chuẩn 8N1 (8'hA5)...
+  -> [PASS] 8N1 transmission
+
+[TC_TX_03] Che bit cao: 5N1 (8'hEF) & 6N1 (8'hF5)...
+  -> [PASS] asking 5N1 & 6N1
+
+[TC_TX_04] Parity Chẵn (Even, parity_type = 1)...
+  -> [PASS] ven Parity (7E1)
+
+[TC_TX_05] Parity Lẻ (Odd, parity_type = 0)...
+  -> [PASS] Odd Parity (8O1)
+
+[TC_TX_06] Khung cực đại 8E2 (12 bits = 192 ticks)...
+  -> [PASS] aximum frame 8E2
+
+[TC_TX_07] CTS Chờ & Kiểm tra tx_done...
+  -> [PASS] done level check
+
+[TC_TX_08] CTS đổi giữa khung...
+  -> [PASS] hanged mid-frame
+
+[TC_TX_09] Cấm phát tx_dis = 1...
+  -> [PASS] cks transmission
+
+[TC_TX_10] Phát Back-to-Back & Assertion Xung tx_done...
+  -> [PASS] ith pulse assert
+
+[TC_TX_11] Soft Reset hủy khung & ưu tiên...
+  -> [PASS]  abort mid-frame
+
+--- PART 2: UART_RX VERIFICATION ---
+
+[TC_RX_01] Reset & Trạng thái rỗi RX...
+  -> [PASS]  RX Reset states
+
+[TC_RX_02] Nhận chuẩn 8N1 (8'h5A)...
+  -> [PASS] rd 8N1 reception
+
+[TC_RX_03] Căn lề dữ liệu 5, 6, 7 bit (Upper bits = 0)...
+  -> [PASS] ment 5, 6, 7 bit
+
+[TC_RX_04] Parity Chẵn (Even) & Bắt lỗi Parity...
+  -> [PASS]  Error detection
+
+[TC_RX_05] Parity Lẻ (Odd) & Bắt lỗi Parity...
+  -> [PASS]  Error detection
+
+[TC_RX_06] Kiểm tra 2 Stop bits (Frame Error Stop 1 & Stop 2)...
+  -> [PASS] its verification
+
+[TC_RX_07] Khử nhiễu Glitch (< tick 8)...
+  -> [PASS] ection at tick 8
+
+[TC_RX_08] Dung sai Baud nhanh (+2.0%, bit_time = 8510 ns)...
+  -> [PASS]  tolerance (+2%)
+
+[TC_RX_09] Dung sai Baud chậm (-2.0%, bit_time = 8858 ns)...
+  -> [PASS]  tolerance (-2%)
+
+[TC_RX_10] Cấm thu rx_dis & Bắt tay rts_n...
+  -> [PASS]  rts_n handshake
+
+[TC_RX_12] Đo độ rộng xung rx_valid (đúng 1 pclk)...
+  -> [PASS] alid pulse width
+
+[TC_RX_13] Soft Reset hủy khung RX...
+  -> [PASS]  aborts RX frame
+
+--- PART 3: INTEGRATION & LOOPBACK VERIFICATION ---
+
+[TC_INT_01] Logic bắt tay rts_n (2 nhánh: rx_dis & rx_done)...
+  -> [PASS] n logic coverage
+
+[TC_INT_04] Loopback khép kín TX -> RX đa cấu hình...
+  -> [PASS] oopback (TX->RX)
+
+==================================================================
+   TEST SUMMARY FOR UART TX & RX                                  
+==================================================================
+   Total Passed: 25
+   Total Failed: 0
+   >>> ALL 25 TESTCASES PASSED PERFECTLY! <<<
+==================================================================
+
+dv/unit_tb/uart_tx_rx_tb.v:1077: $finish called at 2778260000 (1ps)

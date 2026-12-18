@@ -1,0 +1,79 @@
+
+==================================================================
+   STARTING APB_REGS VERIFICATION (DV PLAN v2.0 - 53 TESTCASES)  
+==================================================================
+
+--- NHÓM A: RESET, REGISTER MAP & APB PROTOCOL ---
+  -> [PASS] lt Output Values
+  -> [PASS]  Valid Registers
+  -> [PASS] d-Zero Integrity
+  -> [PASS] S/IDLE Isolation
+  -> [PASS] ck APB Transfers
+  -> [PASS] Signal Stability
+
+--- NHÓM B: BYTE STROBE & REGISTER UPDATE ---
+  -> [PASS] Strobe Filtering
+  -> [PASS] ate & RFU Ignore
+  -> [PASS] dependent Update
+  -> [PASS] dependent Update
+  -> [PASS] RFU Lanes Ignore
+  -> [PASS] pdate & RFU Mask
+  -> [PASS]  on RW Registers
+  -> [PASS] nly Strobe Lanes
+  -> [PASS] 0 & Nonzero (E2)
+
+--- NHÓM C: DECODE ĐỊA CHỈ & LỖI E1 - E5 ---
+  -> [PASS] Address Decoding
+  -> [PASS] Address Decoding
+  -> [PASS] to RO Protection
+  -> [PASS] ATA when TX Busy
+  -> [PASS] n Launch Pending
+  -> [PASS]  TX when TX Busy
+  -> [PASS] n Launch Pending
+  -> [PASS] en TX or RX Busy
+  -> [PASS] en TX or RX Busy
+  -> [PASS] n Launch Pending
+  -> [PASS] t == 0 Rejection
+  -> [PASS] alid Calculation
+  -> [PASS] Concurrent Check
+
+--- NHÓM D: TX COMMAND, PENDING & DISABLE ---
+  -> [PASS] ycle Pulse Width
+  -> [PASS] ing Guard Window
+  -> [PASS] x_done Handshake
+  -> [PASS] after Completion
+  -> [PASS] smission (No-op)
+  -> [PASS] a[0]=0 / pstrb=0
+  -> [PASS] s Launch Pending
+
+--- NHÓM E: RX DATA, CỜ TRẠNG THÁI & RACE ---
+  -> [PASS]  in Empty Buffer
+  -> [PASS] r Flags Latching
+  -> [PASS]  (Keep Old Byte)
+  -> [PASS] ears All 4 Flags
+  -> [PASS] Priority to New)
+  -> [PASS] ted APB Transfer
+  -> [PASS]  Table (4 Cases)
+  -> [PASS] uring Soft Reset
+
+--- NHÓM F: IRQ & SOFT RESET ---
+  -> [PASS] s Enable/Trigger
+  -> [PASS] rent IRQ Sources
+  -> [PASS] ear through Read
+  -> [PASS] stration Latency
+  -> [PASS] e & Clear Values
+  -> [PASS] er E3 & start_tx
+  -> [PASS] ctive Soft Reset
+  -> [PASS] ver RX Ingestion
+  -> [PASS] after Soft Reset
+  -> [PASS] dary & Retrigger
+
+==================================================================
+   FINAL TEST SUMMARY FOR APB_REGS                                
+==================================================================
+   Total Passed: 53
+   Total Failed: 0
+   >>> ALL 53 TESTCASES PASSED PERFECTLY (100% PASS)! <<<
+==================================================================
+
+dv/unit_tb/apb_regs_tb.v:709: $finish called at 19281000 (1ps)

@@ -1,0 +1,20 @@
+{
+  "rc": "max",
+  "pvt": "ff_n40C_1v95",
+  "returncode": 0,
+  "errors": [],
+  "complete": true,
+  "setup_25MHz_ns": 30.70447805138978,
+  "hold_25MHz_ns": 0.2089318222013303,
+  "sta_version": "2.7.0",
+  "setup_limit_period_ns": 9.295703125000001,
+  "setup_limit_MHz": 107.5765852838593,
+  "setup_limit_ws_ns": 0.00017852386740872496,
+  "setup_limit_hold_ws_ns": 0.2089318222013303,
+  "internal_mW": 0.43143722,
+  "switching_mW": 0.157456496,
+  "leakage_mW": 1.4773892299999999e-05,
+  "total_mW": 0.588908501,
+  "pulse_checks_pass": true,
+  "drv_25MHz_pass": true
+}

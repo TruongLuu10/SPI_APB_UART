@@ -1,0 +1,8 @@
+{
+  "rtl_commit": "3fd144e585555e4eb0dfe3ab0056326f82ce4648",
+  "implementation": "flat",
+  "hierarchical_macro_run": "stopped per user instruction",
+  "rtl_ci": 50329298035,
+  "layout_ci": 50329297928,
+  "source_hash_note": "CI hashes use Linux LF checkout. Windows worktree may use CRLF. Git commit identifies the shared source version."
+}

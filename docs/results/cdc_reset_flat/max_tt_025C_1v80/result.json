@@ -1,0 +1,20 @@
+{
+  "rc": "max",
+  "pvt": "tt_025C_1v80",
+  "returncode": 0,
+  "errors": [],
+  "complete": true,
+  "setup_25MHz_ns": 30.291023879898734,
+  "hold_25MHz_ns": 0.39676119068758225,
+  "sta_version": "2.7.0",
+  "setup_limit_period_ns": 9.709095764160159,
+  "setup_limit_MHz": 102.99620317798981,
+  "setup_limit_ws_ns": 0.00011901591160581664,
+  "setup_limit_hold_ws_ns": 0.39676119068758225,
+  "internal_mW": 0.373947696,
+  "switching_mW": 0.13196253,
+  "leakage_mW": 7.45032924e-06,
+  "total_mW": 0.5059177060000001,
+  "pulse_checks_pass": true,
+  "drv_25MHz_pass": true
+}

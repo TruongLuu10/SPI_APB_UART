@@ -1,0 +1,3 @@
+VCD info: dumpfile spi2apb_tb.vcd opened for output.
+SUMMARY bridge checks=70822 errors=0 transfers=101
+dv/unit_tb/spi2apb_tb.v:182: $finish called at 2793646000 (1ps)

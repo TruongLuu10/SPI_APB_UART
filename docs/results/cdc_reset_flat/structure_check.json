@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "rx_FF1_functional_fanout": false,
+  "rx_FF1_sinks": [
+    [
+      "$procdff$3237",
+      "D",
+      "$adff",
+      [
+        21
+      ]
+    ]
+  ],
+  "peripheral_reset_driver_type": "$adff",
+  "peripheral_reset_comb_gate": false,
+  "raw_reset_release_contract": "External presetn must meet system reset deassertion/recovery/removal requirements; not waived by this structural check.",
+  "rtl_sha256": {
+    "rtl/apb_regs.v": "821372c09d5954339465b62779ed3273be08743842aa11a3262e27c72f35b8b4",
+    "rtl/apb_uart.v": "051744034d17b3479cf72deddcb600f15aa3ab8d7a83aa0d299977f634fcd9de",
+    "rtl/apb_uart_core.v": "0405fc68d86d9bad6420bfd150bec36b442e69e11a8b6e86979844d4982d67fe",
+    "rtl/baud_gen.v": "9446ecfacfd176c7314108df815eb961722e5b09857c40e3e7f009e4a4a77a7d",
+    "rtl/spi2apb.v": "f8bfaf99f9a2f41a92ea0c354e1e49a4515e9b0139d08773ec66a2483e56d3dc",
+    "rtl/spi_datapath.v": "e41fb43db8aaf9703c159ad74b8eaa1838d1991528888b410c6eb25f3252c468",
+    "rtl/spi_fsm.v": "4c40ea482170ea2944b001736a255ef9ce5416ad80fd888a7ea2eaa5f36952c0",
+    "rtl/tt_um_hust_apb_uart.v": "db38b1dc32e6a72b68edb9e2859f364db5bc115fdf1b03daa275a90fca7b9ca7",
+    "rtl/uart_rx.v": "b9d41006adbb3c54d87a6d8e7b732a944bfa2f523feca6fb9ec2e17af724751c",
+    "rtl/uart_rx_datapath.v": "e823ace24c1d3cdd35f05b173918cf63134cbba07f58593a97419a6a26b972ba",
+    "rtl/uart_rx_fsm.v": "c4b2fa05e7be3ac6434db828a061782b901e7a3fbc834f30d7a5d3f433578cba",
+    "rtl/uart_tx.v": "24097bcf6c33835f38d77b01f0b045c059e3da675b2a1f8f94158bd8792e677a",
+    "rtl/uart_tx_datapath.v": "ab1bd7d23b3a89c8635b47d00c7fac3b29338d7db6582e5ab1a3b09dc6c956fa",
+    "rtl/uart_tx_fsm.v": "2945147a83f8d36fa07466d33a421cfe48dd04060c6668b411162d193d93b2a6"
+  }
+}

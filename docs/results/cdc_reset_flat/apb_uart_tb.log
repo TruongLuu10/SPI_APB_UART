@@ -1,0 +1,53 @@
+
+==================================================================
+   STARTING APB_UART TOP-LEVEL VERIFICATION (DV PLAN v2.0)        
+   Target: Sky130A / Tiny Tapeout (pclk = 25 MHz, T = 40 ns)     
+==================================================================
+
+  -> [PASS] TC_TOP_01: et & rts_n=1 held, deassert to 0
+  -> [PASS] TC_TOP_02: 7 Registers (CFG=5N1, BAUD=900D)
+  -> [PASS] TC_TOP_03: s Read-Zero & Command Self-Clear
+  -> [PASS] TC_TOP_04: 200 with Exact 8680 ns Start Bit
+  -> [PASS] TC_TOP_05: ata Length Masking (5, 6, 7-bit)
+  -> [PASS] TC_TOP_06: Even (7E1=0x1A) & Odd (8O1=0x0B)
+  -> [PASS] TC_TOP_07: top Bits Verification (8E2=0x1F)
+  -> [PASS] TC_TOP_08: -Back Sequential TX Transmission
+  -> [PASS] TC_TOP_09: 1 RX Reception & Flag Auto-Clear
+  -> [PASS] TC_TOP_10: ength Zero-Padding (5, 6, 7-bit)
+  -> [PASS] TC_TOP_11: X 2 Stop Bits Verification (8N2)
+  -> [PASS] TC_TOP_12: Back Frames (No Inter-Frame Gap)
+  -> [PASS] TC_TOP_13:  Tolerance (+-2.0% Clock Offset)
+  -> [PASS] TC_TOP_14: arity Error Detection & Clearing
+  -> [PASS] TC_TOP_15: Error on Stop 1 & Clean Recovery
+  -> [PASS] TC_TOP_16: RX Frame Error on Stop 2 (8N2)
+  -> [PASS] TC_TOP_17: n Handling & Buffer Preservation
+  -> [PASS] TC_TOP_18: RX Glitch Rejection on Idle Line
+  -> [PASS] TC_TOP_19: ow Control Block & E3 Protection
+  -> [PASS] TC_TOP_20: ase & 2FF Synchronizer Handshake
+  -> [PASS] TC_TOP_21: serted Mid-Frame (No Truncation)
+  -> [PASS] TC_TOP_22: Output (rx_done & rx_dis Gating)
+  -> [PASS] TC_TOP_23: nterrupt Assertion & Deassertion
+  -> [PASS] TC_TOP_24: rrupt & Auto-Deassertion on Read
+  -> [PASS] TC_TOP_25: nterrupt for Parity/Frame Errors
+  -> [PASS] TC_TOP_26: Source IRQ Masking & Persistence
+  -> [PASS] TC_TOP_27: set Frame Abort During Active TX
+  -> [PASS] TC_TOP_28: Reset Clears Pending Error Flags
+  -> [PASS] TC_TOP_29: riority Over Concurrent start_tx
+  -> [PASS] TC_TOP_30: oop External Loopback (TX -> RX)
+  -> [PASS] TC_TOP_31: s Verification (Exact Bit Times)
+  -> [PASS] TC_TOP_32: Verification (Up to 921,600 bps)
+  -> [PASS] TC_TOP_33: e Configurations Coverage Matrix
+  -> [PASS] TC_TOP_34: ned/Unmapped) & E2 (Write to RO)
+  -> [PASS] TC_TOP_35: 3 (TX Busy) & E4 (CFG/BAUD Busy)
+  -> [PASS] TC_TOP_36:  Rejection on Byte Strobe Merge)
+
+==================================================================
+   FINAL TOP-LEVEL VERIFICATION REPORT FOR apb_uart               
+==================================================================
+   Total Test Groups Executed : 36
+   Total Passed               : 36
+   Total Failed               : 0
+   >>> ALL 36 TOP-LEVEL TESTCASES PASSED PERFECTLY (100%)! <<<
+==================================================================
+
+dv/unit_tb/apb_uart_tb.v:1128: $finish called at 9168920000 (1ps)

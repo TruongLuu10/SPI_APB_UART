@@ -1,0 +1,10 @@
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 23:19:07 on Dec 18,2026
+vlog -work work E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50329297928/sky130-macro/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v 
+** Note: (vlog-220) 'D:/Quartus/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+-- Compiling module tt_um_hust_apb_uart
+
+Top level modules:
+	tt_um_hust_apb_uart
+End time: 23:19:08 on Dec 18,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0

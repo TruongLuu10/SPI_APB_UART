@@ -1,0 +1,114 @@
+VCD info: dumpfile baud_gen_tb.vcd opened for output.
+
+================================================================================
+          STARTING APB_UART BAUD_GEN VERIFICATION TESTBENCH (v2.0)
+          Clock: 25.0 MHz (Period: 40 ns) | Target: Sky130 / Tiny Tapeout
+================================================================================
+
+[INFO] Loaded 10 configurations from baudrate.hex:
+
+  Entry [0]: 0x128b -> 2400 bps   (div_int=651, div_frac=1)
+  Entry [1]: 0x8145 -> 4800 bps   (div_int=325, div_frac=8)
+  Entry [2]: 0xc0a2 -> 9600 bps   (div_int=162, div_frac=12)
+  Entry [3]: 0x6051 -> 19200 bps  (div_int=81, div_frac=6)
+  Entry [4]: 0xb028 -> 38400 bps  (div_int=40, div_frac=11)
+  Entry [5]: 0x201b -> 57600 bps  (div_int=27, div_frac=2)
+  Entry [6]: 0x900d -> 115200 bps (div_int=13, div_frac=9)
+  Entry [7]: 0xd006 -> 230400 bps (div_int=6, div_frac=13)
+  Entry [8]: 0x6003 -> 460800 bps (div_int=3, div_frac=6)
+  Entry [9]: 0xb001 -> 921600 bps (div_int=1, div_frac=11)
+
+--------------------------------------------------------------------------------
+[RUN] TC01: Asynchronous Reset Verification (Strict check on acc, cnt, and 1st L)
+[PASS] TC01: Async Reset verified. cnt, acc, tick held at 0; 1st tick reached in exactly 13 cycles.
+--------------------------------------------------------------------------------
+[RUN] TC02_01:         2400 bps | Config: 0x128b (div_int=651, div_frac=1) | Ticks: 160
+[PASS] TC02_01:         2400 bps | Bit Cyc: 10417 | Meas Baud: 2399.9 bps | Error: -0.003% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_02:         4800 bps | Config: 0x8145 (div_int=325, div_frac=8) | Ticks: 160
+[PASS] TC02_02:         4800 bps | Bit Cyc: 5208 | Meas Baud: 4800.3 bps | Error: 0.006% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_03:         9600 bps | Config: 0xc0a2 (div_int=162, div_frac=12) | Ticks: 160
+[PASS] TC02_03:         9600 bps | Bit Cyc: 2604 | Meas Baud: 9600.6 bps | Error: 0.006% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_04:        19200 bps | Config: 0x6051 (div_int=81, div_frac=6) | Ticks: 160
+[PASS] TC02_04:        19200 bps | Bit Cyc: 1302 | Meas Baud: 19201.2 bps | Error: 0.006% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_05:        38400 bps | Config: 0xb028 (div_int=40, div_frac=11) | Ticks: 160
+[PASS] TC02_05:        38400 bps | Bit Cyc: 651 | Meas Baud: 38402.5 bps | Error: 0.006% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_06:        57600 bps | Config: 0x201b (div_int=27, div_frac=2) | Ticks: 160
+[PASS] TC02_06:        57600 bps | Bit Cyc: 434 | Meas Baud: 57603.7 bps | Error: 0.006% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_07:       115200 bps | Config: 0x900d (div_int=13, div_frac=9) | Ticks: 320
+[PASS] TC02_07:       115200 bps | Bit Cyc: 217 | Meas Baud: 115207.4 bps | Error: 0.006% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_08:       230400 bps | Config: 0xd006 (div_int=6, div_frac=13) | Ticks: 160
+[PASS] TC02_08:       230400 bps | Bit Cyc: 109 | Meas Baud: 229357.8 bps | Error: -0.452% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_09:       460800 bps | Config: 0x6003 (div_int=3, div_frac=6) | Ticks: 160
+[PASS] TC02_09:       460800 bps | Bit Cyc: 54 | Meas Baud: 462963.0 bps | Error: 0.469% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC02_10:       921600 bps | Config: 0xb001 (div_int=1, div_frac=11) | Ticks: 160
+[PASS] TC02_10:       921600 bps | Bit Cyc: 27 | Meas Baud: 925925.9 bps | Error: 0.469% | Pulse-Width: OK
+--------------------------------------------------------------------------------
+[RUN] TC03: Dynamic Baudrate Switching (115200 -> 9600 -> 921600) with Live Scoreboard
+[PASS] TC03: Dynamic switching verified with live Scoreboard (32 ticks per rate, 0 errors).
+--------------------------------------------------------------------------------
+[RUN] TC04: Counter Overrun Characterization (cnt > L_new - 1 Rollover Analysis)
+[INFO] TC04: When changing baud with cnt=300 to L_new<=2, tick delayed by 1 cycles.
+[INFO] TC04: RTL behavior confirmed: cnt had to roll over (300 -> 4095 -> 0 -> 1).
+[INFO] TC04: Confirms the architectural necessity of APB Error E4 (pslverr when changing BAUD while active).
+--------------------------------------------------------------------------------
+[RUN] TC05: Strict Mid-Operation Reset Recovery (Assert reset at cnt=7, acc>0)
+[PASS] TC05: Strict Reset Recovery verified: acc=0 confirmed, 1st L=13 exact, post-acc=9.
+--------------------------------------------------------------------------------
+[RUN] TC06: Corner Case — Maximum Fraction (div_int=10, div_frac=15 -> 15/16 carry)
+[PASS] TC06: Max Fraction verified. Total cycles for 32 ticks = 350 (expected 350).
+--------------------------------------------------------------------------------
+[RUN] TC07: Corner Case — Minimum Division Ratio (div_int=1, div_frac=0 -> L=1 constant)
+[PASS] TC07: Min Division Ratio verified. tick is continuously 1 (100% duty cycle) for 32 cycles.
+--------------------------------------------------------------------------------
+[RUN] TC08: Corner Case — Maximum Division Ratio (div_int=4095, div_frac=15 -> L up to 4096)
+[PASS] TC08: Max Division Ratio verified. 16-tick bit duration = 65535 cycles (expected 65535).
+--------------------------------------------------------------------------------
+[RUN] TC09: Illegal Configuration & APB Scope Analysis (div_int=0, div_frac=0)
+[INFO] TC09: With div_int=0, tick stayed 0 for 50 cycles (Deadlock at block level).
+[INFO] TC09: Confirms system-level APB Error E5 (pslverr=1 when div_int=0) is essential.
+
+=========================================================================================================
+                             BAUD_GEN COMPREHENSIVE VERIFICATION REPORT (v2.0)                          
+=========================================================================================================
+ No.  Baud Name     HEX     div_int div_frac  Exp Bit Cyc  Act Bit Cyc  Target Baud  Meas Baud  Error(%) Status
+---------------------------------------------------------------------------------------------------------
+  1   2400 bps     0x128b     651      1        10417        10417         2400      2399.9   -0.003%   PASS
+  2   4800 bps     0x8145     325      8         5208         5208         4800      4800.3   0.006%   PASS
+  3   9600 bps     0xc0a2     162     12         2604         2604         9600      9600.6   0.006%   PASS
+  4   19200 bps    0x6051      81      6         1302         1302        19200     19201.2   0.006%   PASS
+  5   38400 bps    0xb028      40     11          651          651        38400     38402.5   0.006%   PASS
+  6   57600 bps    0x201b      27      2          434          434        57600     57603.7   0.006%   PASS
+  7   115200 bps   0x900d      13      9          217          217       115200    115207.4   0.006%   PASS
+  8   230400 bps   0xd006       6     13          109          109       230400    229357.8   -0.452%   PASS
+  9   460800 bps   0x6003       3      6           54           54       460800    462963.0   0.469%   PASS
+ 10   921600 bps   0xb001       1     11           27           27       921600    925925.9   0.469%   PASS
+=========================================================================================================
+ ADDITIONAL SYSTEM & CORNER TESTCASES:
+   TC01: Asynchronous Reset (strict 1st L & acc)           : PASS
+   TC03: Dynamic Baudrate Switching (with live Scoreboard) : PASS
+   TC04: Counter Overrun Characterization (APB E4 Context) : PASS (Characterized)
+   TC05: Strict Mid-Operation Reset (acc=0 & 1st L=13)     : PASS
+   TC06: Corner Case: Max Fraction (div_frac=15, 175 cyc)  : PASS
+   TC07: Corner Case: Min Division Ratio (L=1 continuous)  : PASS
+   TC08: Corner Case: Max Division Ratio (L=4096, 65535 cyc): PASS
+   TC09: Illegal div_int=0 Deadlock (APB E5 Context)       : PASS (Characterized)
+---------------------------------------------------------------------------------------------------------
+ SUMMARY:
+   Total Testcases Executed : 18
+   Passed Testcases         : 18
+   Failed Testcases         : 0
+   Total Errors Detected    : 0
+---------------------------------------------------------------------------------------------------------
+ >>> [100% VERIFICATION SUCCESSFUL - ALL TESTS & CORNER CASES PASSED] <<<
+=========================================================================================================
+
+dv/unit_tb/baud_gen_tb.v:558: $finish called at 11378061000 (1ps)

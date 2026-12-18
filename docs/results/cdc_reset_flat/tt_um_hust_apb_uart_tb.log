@@ -1,0 +1,3 @@
+VCD info: dumpfile tt_um_hust_apb_uart_tb.vcd opened for output.
+SUMMARY wrapper checks=87 errors=0 frames=61
+dv/unit_tb/tt_um_hust_apb_uart_tb.v:165: $finish called at 1967002000 (1ps)

@@ -1,0 +1,9 @@
+BAUD_MATRIX baud=2400 tx_cumulative=24 rx_cumulative=144 errors=0
+BAUD_MATRIX baud=4800 tx_cumulative=48 rx_cumulative=288 errors=0
+BAUD_MATRIX baud=9600 tx_cumulative=72 rx_cumulative=432 errors=0
+BAUD_MATRIX baud=19200 tx_cumulative=96 rx_cumulative=576 errors=0
+BAUD_MATRIX baud=38400 tx_cumulative=120 rx_cumulative=720 errors=0
+BAUD_MATRIX baud=57600 tx_cumulative=144 rx_cumulative=864 errors=0
+BAUD_MATRIX baud=115200 tx_cumulative=168 rx_cumulative=1008 errors=0
+SPEC_MATRIX_SUMMARY tx_nominal=168 rx_frames=1032 duplex=24 checks=158610 errors=0
+dv/unit_tb/apb_uart_spec_matrix_tb.v:135: $finish called at 1356618080000 (1ps)
