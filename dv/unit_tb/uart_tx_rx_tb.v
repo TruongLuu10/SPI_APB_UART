@@ -1,7 +1,5 @@
 // =============================================================================
 // Testbench: uart_tx_rx_tb
-// Description: Comprehensive Self-Checking Testbench for uart_tx and uart_rx
-// Reference: uart_tx_rx_dv_plan.md (v2.2), uart_tx_rx_spec_v2.md
 // Tool: Questa Sim / ModelSim (Verilog-2001 compliant)
 // =============================================================================
 
