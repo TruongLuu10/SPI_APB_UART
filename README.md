@@ -227,24 +227,3 @@ Sau khi `PDK_ROOT` đã đúng, chạy:
 magic -T "${PDK_ROOT:?Hay dat PDK_ROOT toi thu muc chua sky130A}/sky130A/libs.tech/magic/sky130A.tech" \
   layout/final/mag/tt_um_hust_apb_uart.mag
 ```
-
----
-
-## 5. Đóng góp — Contributing
-
-Các hướng đóng góp gồm hoàn thiện tài liệu, bổ sung testbench và bằng chứng kiểm thử, phân tích STA/PPA, hoặc cải tiến RTL. Khi bổ sung kết quả, ghi rõ phiên bản RTL/netlist, corner, ràng buộc, công cụ và phạm vi PASS/FAIL. Thay đổi RTL cần chạy lại các kiểm tra chịu ảnh hưởng; không gắn kết quả layout cũ cho RTL mới khi chưa xác minh.
-
-Với người có quyền push trực tiếp, một thay đổi chỉ ở README có thể thực hiện như sau:
-
-```bash
-git checkout main
-git pull --ff-only origin main
-
-# Chỉnh sửa và kiểm tra nội dung README.md trước khi stage.
-git diff -- README.md
-git add README.md
-git commit -m "docs: update project README"
-git push origin main
-```
-
-Dùng danh tính Git của người thực hiện; không thay đổi tên/email tác giả chỉ để tạo attribution. Với thay đổi nhiều file, kiểm tra `git status` và stage rõ từng nhóm file liên quan để commit có phạm vi dễ review.
