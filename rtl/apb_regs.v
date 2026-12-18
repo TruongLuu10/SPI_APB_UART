@@ -32,7 +32,8 @@ module apb_regs (
     output reg         overrun,
     output wire        rts_n,
     output reg         irq,
-    output wire        soft_rst
+    output wire        soft_rst,
+    output reg         peripheral_rst_n
 );
 
     localparam [11:0]
@@ -107,6 +108,7 @@ module apb_regs (
         if (!presetn) begin
             reset_release_hold <= 1'b1;
             soft_rst_cnt       <= 2'd0;
+            peripheral_rst_n   <= 1'b0;
             r_txdata           <= 8'h00;
             r_rxdata           <= 8'h00;
             r_cfg              <= 7'h00;
@@ -121,6 +123,11 @@ module apb_regs (
             irq                <= 1'b0;
         end else begin
             reset_release_hold <= 1'b0;
+            // Registered reset output: no combinational decode or AND gate
+            // drives peripheral asynchronous reset pins. Match the next
+            // soft_rst_cnt state (00 -> 11 -> 01 -> 00), including ignored
+            // requests while a soft reset is already active.
+            peripheral_rst_n <= soft_rst ? ~soft_rst_cnt[1] : ~soft_rst_req;
             if (soft_rst || soft_rst_req) begin
                 soft_rst_cnt      <= soft_rst ? {1'b0, soft_rst_cnt[1]} : 2'b11;
                 r_txdata          <= 8'h00;

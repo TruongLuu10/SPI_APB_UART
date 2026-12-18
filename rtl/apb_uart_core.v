@@ -63,11 +63,12 @@ module apb_uart_core (
     // 2. INTERNAL CONTROL & RESET DISTRIBUTION
     // =========================================================================
     // soft_rst is asserted by apb_regs for exactly 2 pclk cycles when CTRL[8]=1.
-    // internal_rst_n combines presetn and ~soft_rst to drive the active-low asynchronous reset
-    // inputs of sub-blocks (baud_gen, uart_tx, uart_rx), aborting active frames, returning FSMs
-    // to IDLE, and resetting accumulators.
+    // internal_rst_n comes directly from a resettable FF in apb_regs.
+    // Hardware reset asserts it asynchronously; release and soft-reset changes
+    // occur on pclk edges. No combinational reset decode drives the peripherals.
+    // The external presetn release still follows the system reset timing contract.
     wire soft_rst;
-    wire internal_rst_n = presetn & ~soft_rst;
+    wire internal_rst_n;
 
     // =========================================================================
     // 3. INTERNAL INTERCONNECT WIRES
@@ -147,7 +148,8 @@ module apb_uart_core (
         .overrun       (unused_overrun),                 // Read through STAT register
         .rts_n         (rts_n),
         .irq           (irq),
-        .soft_rst      (soft_rst)
+        .soft_rst      (soft_rst),
+        .peripheral_rst_n (internal_rst_n)
     );
 
     // -------------------------------------------------------------------------

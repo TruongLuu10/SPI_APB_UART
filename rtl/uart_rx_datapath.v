@@ -28,9 +28,10 @@ module uart_rx_datapath (
     output reg        parity_err,
     output reg        frame_err
 );
-    reg rx_sync1;
-    reg rx_sync2;
+    (* async_reg = "true" *) reg rx_sync1;
+    (* async_reg = "true" *) reg rx_sync2;
     reg rx_sync2_d;
+    reg [1:0] rx_sync_valid;
     reg rx_armed;
     reg idle_high_seen;
     reg [3:0] tick_cnt;
@@ -76,6 +77,7 @@ module uart_rx_datapath (
             rx_sync1 <= 1'b1;
             rx_sync2 <= 1'b1;
             rx_sync2_d <= 1'b1;
+            rx_sync_valid <= 2'b00;
             rx_armed <= 1'b0;
             idle_high_seen <= 1'b0;
             tick_cnt <= 4'd0;
@@ -92,10 +94,12 @@ module uart_rx_datapath (
             rx_sync1 <= rx;
             rx_sync2 <= rx_sync1;
             rx_sync2_d <= rx_sync2;
+            rx_sync_valid <= {rx_sync_valid[0], 1'b1};
 
             if (!rx_armed) begin
-                // Qualify idle for two clocks to reject the synchronizer reset value.
-                if (rx_sync1 && rx_sync2) begin
+                // Wait for real samples to traverse both stages after reset.
+                // FF1 must feed FF2 only; all functional logic uses FF2.
+                if (rx_sync_valid[1] && rx_sync2) begin
                     if (idle_high_seen) begin
                         rx_armed <= 1'b1;
                     end else begin

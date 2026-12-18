@@ -7,6 +7,8 @@ on:
       - 'layout/config.json'
       - 'sta/constraints/**'
       - 'ci/metrics.py'
+      - 'ci/measure_ppa.py'
+      - 'ci/sta_measure.tcl'
       - '.github/workflows/gds.yml'
 permissions:
   contents: read
@@ -42,6 +44,10 @@ jobs:
       - name: Check GDS, DRC, LVS, timing, max capacitance and slew
         shell: bash
         run: python3 ci/metrics.py layout/runs/ci/final | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Measure fresh Fmax, power TT/SS/FF and areas
+        run: |
+          nix develop github:librelane/librelane/8494d4fea0ddd9bee12ea5e42a38b59438c2b128 \
+            --command python3 ci/measure_ppa.py --run-dir layout/runs/ci --out build/ci/ppa
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,6 +56,13 @@ jobs:
             layout/runs/ci/final/gds/
             layout/runs/ci/final/lef/
             layout/runs/ci/final/metrics.json
+            layout/runs/ci/resolved.json
+            layout/runs/ci/final/nl/
+            layout/runs/ci/final/spef/
+            layout/runs/ci/final/sdf/
+            layout/runs/ci/final/sdc/
+            layout/runs/ci/*-yosys-synthesis/reports/stat.rpt
+            build/ci/ppa/
             layout/runs/ci/*-openroad-stapostpnr/**/checks.rpt
             layout/runs/ci/*-openroad-stapostpnr/summary.rpt
             layout/runs/ci/*.log
