@@ -67,7 +67,7 @@ module apb_uart_core (
     // Hardware reset asserts it asynchronously; release and soft-reset changes
     // occur on pclk edges. No combinational reset decode drives the peripherals.
     // The external presetn release still follows the system reset timing contract.
-    wire soft_rst;
+    wire unused_soft_rst;
     wire internal_rst_n;
 
     // =========================================================================
@@ -93,6 +93,7 @@ module apb_uart_core (
     wire [7:0]  rx_data;
     wire        rx_valid;
     wire        rx_busy;
+    wire        rx_start_pending;
     wire        rx_parity_err;
     wire        rx_frame_err;
     // =========================================================================
@@ -126,6 +127,7 @@ module apb_uart_core (
         .rx_data_in    (rx_data),
         .rx_valid      (rx_valid),
         .rx_busy       (rx_busy),
+        .rx_start_pending(rx_start_pending),
         .parity_err_in (rx_parity_err),
         .frame_err_in  (rx_frame_err),
 
@@ -148,7 +150,7 @@ module apb_uart_core (
         .overrun       (unused_overrun),                 // Read through STAT register
         .rts_n         (rts_n),
         .irq           (irq),
-        .soft_rst      (soft_rst),
+        .soft_rst      (unused_soft_rst),
         .peripheral_rst_n (internal_rst_n)
     );
 
@@ -199,6 +201,7 @@ module apb_uart_core (
         .rx_data       (rx_data),
         .rx_valid      (rx_valid),
         .rx_busy       (rx_busy),
+        .rx_start_pending(rx_start_pending),
         .parity_err    (rx_parity_err),
         .frame_err     (rx_frame_err),
         .rts_n         (unused_rx_rts)                  // Handled cleanly via apb_regs.rts_n

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [lint, cdc_reset_tb, uart_max_baud_tb, apb_regs_tb, baud_gen_tb, uart_tx_rx_tb, apb_uart_tb, apb_uart_spec_matrix_tb, spi2apb_tb, tt_um_hust_apb_uart_tb]
+        target: [lint, rx_config_guard_tb, cdc_reset_tb, uart_max_baud_tb, apb_regs_tb, baud_gen_tb, uart_tx_rx_tb, apb_uart_tb, apb_uart_spec_matrix_tb, spi2apb_tb, tt_um_hust_apb_uart_tb]
     steps:
       - uses: actions/checkout@v4
         with:

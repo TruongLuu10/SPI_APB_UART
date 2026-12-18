@@ -25,7 +25,6 @@ module spi_datapath (
     // Status to FSM
     output wire        cs_sync,
     output wire        sclk_rise,
-    output wire        sclk_fall,
 
     // APB Master interface (Direct Registered Outputs)
     output reg         psel,
@@ -60,7 +59,6 @@ module spi_datapath (
 
     assign cs_sync   = cs_sync_reg;
     assign sclk_rise = sclk_rise_comb;
-    assign sclk_fall = sclk_fall_comb;
 
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
@@ -87,8 +85,9 @@ module spi_datapath (
     // -------------------------------------------------------------------------
     // Shift Registers and Command Latch (Controlled entirely by FSM)
     // -------------------------------------------------------------------------
-    reg [7:0]  command_shift;
-    reg [7:0]  command;
+    reg [6:0]  command_shift;
+    reg        command_write;
+    reg [3:0]  command_index;
     reg [31:0] write_shift;
     reg        cmd_error;
     reg        read_req;
@@ -99,8 +98,8 @@ module spi_datapath (
 
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
-            command_shift <= 8'd0;
-            command       <= 8'd0;
+            command_shift <= 7'd0;
+            {command_write, command_index} <= 5'd0;
             write_shift   <= 32'd0;
             cmd_error     <= 1'b0;
             read_req      <= 1'b0;
@@ -110,17 +109,17 @@ module spi_datapath (
             write_req <= 1'b0;
 
             if (cs_sync_reg) begin
-                command_shift <= 8'd0;
-                command       <= 8'd0;
+                command_shift <= 7'd0;
+                {command_write, command_index} <= 5'd0;
                 write_shift   <= 32'd0;
                 cmd_error     <= 1'b0;
             end else begin
                 if (cmd_shift_en) begin
-                    command_shift <= command_next;
+                    command_shift <= command_next[6:0];
                 end
 
                 if (cmd_end) begin
-                    command   <= command_next;
+                    {command_write, command_index} <= {command_next[7], command_next[3:0]};
                     cmd_error <= |command_next[6:4];
                     if (!(|command_next[6:4]) && !command_next[7]) begin
                         read_req <= 1'b1;
@@ -132,7 +131,7 @@ module spi_datapath (
                 end
 
                 if (data_end) begin
-                    if (!cmd_error && command[7]) begin
+                    if (!cmd_error && command_write) begin
                         write_req <= 1'b1;
                     end
                 end
@@ -161,7 +160,7 @@ module spi_datapath (
                 if (read_req || write_req) begin
                     psel      <= 1'b1;
                     penable   <= 1'b0;
-                    paddr     <= {6'd0, command[3:0], 2'b00};
+                    paddr     <= {6'd0, command_index, 2'b00};
                     pwrite    <= write_req;
                     pstrb     <= write_req ? 4'hF : 4'h0;
                     pwdata    <= write_req ? write_shift : 32'd0;
@@ -197,7 +196,7 @@ module spi_datapath (
         end else if (sclk_fall_comb) begin
             case (miso_sel)
                 2'b01: begin
-                    if (!command[7] && !cmd_error) begin
+                    if (!command_write && !cmd_error) begin
                         miso <= read_data[read_bit_offset];
                     end else begin
                         miso <= 1'b0;

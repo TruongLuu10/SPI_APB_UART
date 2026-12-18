@@ -14,7 +14,8 @@ module uart_rx (
     output wire       rx_busy,
     output wire       parity_err,
     output wire       frame_err,
-    output wire       rts_n
+    output wire       rts_n,
+    output wire       rx_start_pending
 );
     wire frame_capture;
     wire tick_clear;
@@ -92,6 +93,7 @@ module uart_rx (
         .check_stop(check_stop),
         .commit_data(commit_data),
         .rx_valid(rx_valid),
-        .rx_busy(rx_busy)
+        .rx_busy(rx_busy),
+        .rx_start_pending(rx_start_pending)
     );
 endmodule

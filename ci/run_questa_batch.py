@@ -102,7 +102,7 @@ for kind,name,seed in jobs:
     f=out/'sim'/f'{kind}_{name}_s{seed}'/'simulation.log'
     text=f.read_text(encoding='utf-8',errors='replace') if f.is_file() else ''
     match=re.search(r'PASS\s+'+re.escape(name)+r'\s+checks=(\d+)\s+errors=0',text)
-    good=bool(match and not re.search(r'\*\* (?:Error|Fatal):',text))
+    good=bool(cached_ok((kind,name,seed)) and match and not re.search(r'\*\* (?:Error|Fatal):',text))
     rows.append({'suite':kind,'test':name,'seed':seed,'status':'PASS' if good else 'FAIL','checks':int(match[1]) if match else 0})
 summary={'rtl_sha256_at_compile':sha,'coverage':'vsim -nocvg; functional covergroups disabled, checkers/assertions enabled',
  'scope':'supplied local public/encrypted-hidden suite, not an instructor grading run',

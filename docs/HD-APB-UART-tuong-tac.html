@@ -264,14 +264,15 @@ footer{position:fixed;left:0;bottom:0;right:0;background:var(--panel);border-top
   <label>pwdata (hex) <input type="text" id="ed" value="0000900D" style="width:110px"></label>
   <label><input type="checkbox" id="etd" checked> tx_done = 1</label>
   <label><input type="checkbox" id="erb"> rx_busy = 1</label>
+  <label><input type="checkbox" id="epending"> rx_start_pending = 1 (RTL)</label>
 </div>
 <div class="out" id="eout"></div>
 <table>
 <tr><th>Mã</th><th>Điều kiện</th></tr>
 <tr><td>E1</td><td><code>paddr</code> ngoài {0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18}, kể cả không căn 4 byte; đọc trả 0</td></tr>
 <tr><td>E2</td><td>ghi <code>RXDATA</code> hoặc <code>STAT</code></td></tr>
-<tr><td>E3</td><td>ghi <code>TXDATA</code>, hoặc ghi <code>CTRL</code> có <code>pstrb[0]</code> = 1 và <code>pwdata[0]</code> = 1, khi <code>tx_done</code> = 0</td></tr>
-<tr><td>E4</td><td>ghi <code>CFG</code> có <code>pstrb[0]</code> = 1, hoặc ghi <code>BAUD</code> có <code>pstrb[0]</code> hoặc <code>pstrb[1]</code> = 1, khi <code>tx_done</code> = 0 hoặc <code>rx_busy</code> = 1</td></tr>
+<tr><td>E3</td><td>ghi <code>TXDATA</code> (pstrb[0] = 1), hoặc ghi <code>CTRL</code> có <code>pstrb[0]</code> = 1 và <code>pwdata[0]</code> = 1, khi <code>tx_done</code> = 0</td></tr>
+<tr><td>E4</td><td>ghi <code>CFG</code> có <code>pstrb[0]</code> = 1, hoặc ghi <code>BAUD</code> có <code>pstrb[0]</code> hoặc <code>pstrb[1]</code> = 1, khi <code>tx_done</code> = 0 hoặc <code>rx_busy</code> = 1. RTL: E4 c&#361;ng &#225;p d&#7909;ng khi <code>rx_start_pending</code> = 1.</td></tr>
 <tr><td>E5</td><td>ghi <code>BAUD</code> mà <code>div_int</code> sau khi ghi bằng 0</td></tr>
 </table>
 <p class="src">Nguồn: đặc tả 1.1 mục 5; Arm IHI 0024C (AMBA APB v2.0), 2010.</p>
@@ -582,18 +583,18 @@ function drawApb(){
 }
 drawApb();
 function errUpd(){
- const w=$("#ew").value==="1",a=parseInt($("#ea").value,16),st=parseInt($("#es").value,2),d=parseInt($("#ed").value,16)>>>0,td=$("#etd").checked,rb=$("#erb").checked;
+ const w=$("#ew").value==="1",a=parseInt($("#ea").value,16),st=parseInt($("#es").value,2),d=parseInt($("#ed").value,16)>>>0,td=$("#etd").checked,rb=$("#erb").checked||$("#epending").checked;
  const valid=[0,4,8,0xC,0x10,0x14,0x18];let r="",code="";
  if(isNaN(a)||isNaN(st)||isNaN(d)){$("#eout").textContent="Nhập paddr, pwdata dạng hex và pstrb dạng nhị phân 4 bit.";return;}
  if(!valid.includes(a)){code="E1";r=`paddr ${hex(a,3)} ngoài bảng địa chỉ`+(w?"":"; prdata = 0");}
  else if(w&&(a===4||a===0x10)){code="E2";r="ghi vào thanh ghi chỉ đọc";}
- else if(w&&!td&&((a===0&&st)||(a===0xC&&(st&1)&&(d&1)))){code="E3";r="bộ phát đang bận (tx_done = 0)";}
+ else if(w&&!td&&((a===0&&(st&1))||(a===0xC&&(st&1)&&(d&1)))){code="E3";r="bộ phát đang bận (tx_done = 0)";}
  else if(w&&(!td||rb)&&((a===8&&(st&1))||(a===0x14&&(st&3)))){code="E4";r="đổi CFG hoặc BAUD khi đang phát hoặc đang nhận";}
  else if(w&&a===0x14){let cur=0x900D;if(st&1)cur=(cur&~0xFF)|(d&0xFF);if(st&2)cur=(cur&~0xFF00)|(d&0xFF00);if((cur&0xFFF)===0){code="E5";r="div_int sau khi ghi bằng 0 (giả định BAUD đang = 0x900D)";}}
  const regs={0:"TXDATA",4:"RXDATA",8:"CFG",0xC:"CTRL",0x10:"STAT",0x14:"BAUD",0x18:"IER"};
  $("#eout").innerHTML=code?`<span class="pill p-bad">pslverr = 1 · ${code}</span>  ${r}\nKhông thanh ghi nào đổi, không có hành động nào được kích hoạt.`:`<span class="pill p-ok">pslverr = 0</span>  ${w?(st?`ghi ${regs[a]}, byte lane ${st.toString(2).padStart(4,"0")}`:"pstrb = 0000: không đổi thanh ghi, không lỗi"):`đọc ${regs[a]}`}`+(w&&a===0xC&&(d&0x100)?"\nsoft_rst = 1: reset mềm, ưu tiên hơn start_tx.":"");
 }
-["#ew","#ea","#es","#ed","#etd","#erb"].forEach(id=>$(id).addEventListener("input",errUpd));errUpd();
+["#ew","#ea","#es","#ed","#etd","#erb","#epending"].forEach(id=>$(id).addEventListener("input",errUpd));errUpd();
 
 
 /* ---------- 9. SPI ---------- */

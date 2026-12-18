@@ -26,7 +26,6 @@ module spi2apb (
 );
     wire        cs_sync;
     wire        sclk_rise;
-    wire        sclk_fall;
     wire        cmd_shift_en;
     wire        cmd_end;
     wire        data_shift_en;
@@ -40,8 +39,6 @@ module spi2apb (
         .presetn(presetn),
         .cs_sync(cs_sync),
         .sclk_rise(sclk_rise),
-        .spi_state(),
-        .bit_count(),
         .read_bit_offset(read_bit_offset),
         .cmd_shift_en(cmd_shift_en),
         .cmd_end(cmd_end),
@@ -67,7 +64,6 @@ module spi2apb (
         .wait_cs(wait_cs),
         .cs_sync(cs_sync),
         .sclk_rise(sclk_rise),
-        .sclk_fall(sclk_fall),
         .psel(psel),
         .penable(penable),
         .pwrite(pwrite),

@@ -16,6 +16,7 @@ module apb_regs (
     input  wire [7:0]  rx_data_in,
     input  wire        rx_valid,
     input  wire        rx_busy,
+    input  wire        rx_start_pending,
     input  wire        parity_err_in,
     input  wire        frame_err_in,
     output wire [1:0]  data_bits,
@@ -67,6 +68,8 @@ module apb_regs (
     assign soft_rst    = (soft_rst_cnt != 2'd0);
     assign rts_n       = (!presetn) || reset_release_hold || soft_rst || r_cfg[6] || rx_done;
 
+    // All writable fields fit in the low two APB byte lanes.
+    wire [17:0] unused_upper_lanes = {pstrb[3:2], pwdata[31:16]};
     wire tx_busy            = !tx_done || tx_launch_pending;
     wire apb_access         = presetn && psel && penable;
     wire valid_aligned_addr = (paddr[1:0] == 2'b00) && (paddr <= ADDR_IER);
@@ -80,9 +83,10 @@ module apb_regs (
 
     wire err_e1 = !valid_aligned_addr;
     wire err_e2 = pwrite && ((paddr == ADDR_RXDATA) || (paddr == ADDR_STAT));
+    // TXDATA and CTRL.start_tx are both in byte 0. Upper-only writes are no-ops.
     wire err_e3 = pwrite && tx_busy && pstrb[0] &&
                   ((paddr == ADDR_TXDATA) || ((paddr == ADDR_CTRL) && pwdata[0]));
-    wire err_e4 = pwrite && (tx_busy || rx_busy) &&
+    wire err_e4 = pwrite && (tx_busy || rx_busy || rx_start_pending) &&
                   (((paddr == ADDR_CFG) && pstrb[0]) || ((paddr == ADDR_BAUD) && (|pstrb[1:0])));
     wire err_e5 = pwrite && (paddr == ADDR_BAUD) && (|pstrb[1:0]) && (new_div_int == 12'd0);
 

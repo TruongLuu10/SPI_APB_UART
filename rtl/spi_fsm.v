@@ -11,8 +11,6 @@ module spi_fsm (
     input  wire        presetn,
     input  wire        cs_sync,
     input  wire        sclk_rise,
-    output wire [2:0]  spi_state,
-    output wire [5:0]  bit_count,
     output wire [4:0]  read_bit_offset,
     output reg         cmd_shift_en,
     output reg         cmd_end,
@@ -33,12 +31,9 @@ module spi_fsm (
     reg [5:0] bit_counter;
     reg [5:0] next_bit_counter;
 
-    wire [5:0] raw_bit_offset;
-    assign raw_bit_offset  = 6'd47 - bit_counter;
-    assign read_bit_offset = raw_bit_offset[4:0];
+    // Data bits 16..47 select 31..0 modulo 32.
+    assign read_bit_offset = 5'd15 - bit_counter[4:0];
 
-    assign spi_state = state;
-    assign bit_count = bit_counter;
 
     // -------------------------------------------------------------------------
     // Khối 1: Cập nhật trạng thái và bộ đếm (Sequential State Register)

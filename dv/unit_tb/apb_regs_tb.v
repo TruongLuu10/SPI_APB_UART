@@ -57,6 +57,7 @@ module apb_regs_tb;
         .tx_data       (tx_data),
         .start_tx      (start_tx),
         .tx_done       (tx_done),
+        .rx_start_pending(1'b0),
         .rx_data_in    (rx_data_in),
         .rx_valid      (rx_valid),
         .rx_busy       (rx_busy),

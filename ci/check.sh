@@ -8,11 +8,11 @@ extension=v
 mapfile -t files < <(sed 's/\r$//; /^$/d; s|^|rtl/|' rtl/rtl.f)
 case "$1" in
   lint)
-    # The SPI wrapper leaves debug outputs and internal probes unused.
-    verilator --lint-only -Wall -Wno-PINCONNECTEMPTY -Wno-UNUSEDSIGNAL --top-module "$top" "${files[@]}" 2>&1 | tee "$out/lint.log"
+    verilator --lint-only -Wall --top-module "$top" "${files[@]}" 2>&1 | tee "$out/lint.log"
     yosys -ql "$out/synthesis.log" -p "read_verilog ${files[*]}; synth -top $top; check -assert; stat"
     python3 ci/check_cdc_reset_structure.py
     exit 0 ;;
+  rx_config_guard_tb) ok='GUARD_SUMMARY checks=[1-9][0-9]* errors=0'; extension=sv ;;
   cdc_reset_tb) ok='CDC_RESET_SUMMARY checks=[1-9][0-9]* errors=0'; extension=sv ;;
   uart_max_baud_tb) ok='MAX_BAUD_SUMMARY .*checks=[1-9][0-9]* errors=0 baud=1562500'; extension=sv ;;
   spi2apb_tb) ok='SUMMARY bridge checks=[1-9][0-9]* errors=0 ' ;;

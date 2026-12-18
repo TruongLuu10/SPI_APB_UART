@@ -15,7 +15,8 @@ module cdc_reset_tb;
   wire rx_valid,parity_err,frame_err;
   apb_regs regs(.pclk(pclk),.presetn(presetn),.psel(psel),.penable(penable),
     .pwrite(pwrite),.paddr(paddr),.pstrb(pstrb),.pwdata(pwdata),
-    .tx_done(1'b1),.rx_data_in(8'h00),.rx_valid(1'b0),.rx_busy(1'b0),
+    .tx_done(1'b1),.rx_start_pending(1'b0),
+        .rx_data_in(8'h00),.rx_valid(1'b0),.rx_busy(1'b0),
     .parity_err_in(1'b0),.frame_err_in(1'b0),.soft_rst(soft_rst),
     .peripheral_rst_n(peripheral_rst_n));
   uart_rx receiver(.pclk(pclk),.presetn(presetn),.tick(1'b1),.rx(rx),

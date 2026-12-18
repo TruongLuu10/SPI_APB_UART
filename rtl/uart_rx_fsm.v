@@ -22,7 +22,8 @@ module uart_rx_fsm (
     output reg  check_stop,
     output reg  commit_data,
     output reg  rx_valid,
-    output reg  rx_busy
+    output reg  rx_busy,
+    output wire rx_start_pending
 );
     localparam [2:0] RX_IDLE   = 3'd0;
     localparam [2:0] RX_START  = 3'd1;
@@ -35,6 +36,9 @@ module uart_rx_fsm (
     reg       busy_write;
     reg       busy_value;
     reg       valid_set;
+
+    // Lock configuration on the capture edge, before STAT.rx_busy at tick 8.
+    assign rx_start_pending = frame_capture || ((state == RX_START) && !rx_busy);
 
     always @* begin
         next_state = state;
