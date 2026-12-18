@@ -85,7 +85,7 @@ tt_um_hust_apb_uart_github/
 
 - **Công suất Post-PnR tại `nom_tt_025C_1v80` (`1.80 V`, `25 °C`):**
   - **Total:** **`432.16 µW` (`0.4322 mW`)** (Internal `340.55 µW` [78.8%], Switching `91.60 µW` [21.2%], Leakage `8.01 nW`) — Sequential `57.3%`, Clock `39.5%`, Combinational `3.2%` ([power_nom_tt_025C_1v80.rpt](sta/post_pnr/power_nom_tt_025C_1v80.rpt)).
-  - **Worst-case corner (`metrics.json`):** **`507.80 µW` (`0.5078 mW`)**, Leakage `16.47 nW`.
+  - **Giá trị tổng hợp từ `metrics.json`:** **`507.80 µW` (`0.5078 mW`)**, Leakage `16.47 nW`. Không mặc định đây là cùng corner/activity với báo cáo `report_power` ở trên.
 
 ### 3.3. Layout & Sign-off (Tiny Tapeout `1×1`)
 - **Diện tích Die / Core:** `17,954.7 µm²` / `16,493.3 µm²`
@@ -96,6 +96,44 @@ tt_um_hust_apb_uart_github/
 - **Ảnh & trạng thái phiên bản Hierarchical 5 macro (`tt1x1_top_v24`, `161 × 111.52 µm`):**
   - Top routed 5 macro: [top_routed_boxes.png](layout/hierarchical_5macro/review/top_routed_boxes.png), [top_routed_detail.png](layout/hierarchical_5macro/review/top_routed_detail.png), [tt1x1_top_v24_render.png](layout/hierarchical_5macro/tt1x1_top_v24_render.png)
   - Chi tiết 5 macro con (`apb_regs`, `baud_gen`, `spi2apb`, `uart_rx`, `uart_tx`): thư mục [layout/hierarchical_5macro/macros/](layout/hierarchical_5macro/macros/) và [layout_macro_status.json](layout/hierarchical_5macro/layout_macro_status.json).
+
+---
+
+### 3.4. Kết quả phân tích bổ sung — 18/12/2026
+
+Các kết quả dưới đây được chạy trên bộ layout **Flat B4** và **hierarchical top v24** đã lưu, cùng bản RTL core dùng trong phiên kiểm thử bổ sung. Đây là kết quả mô phỏng/phân tích ASIC, **chưa đo trên FPGA hoặc silicon**. Commit `db0e165` đã chỉnh sửa RTL/testbench sau bản dùng để tạo các bằng chứng này; chưa xác nhận tương đương hoặc chạy lại toàn bộ regression/PnR cho RTL mới, vì vậy không diễn giải bảng này thành kết quả sign-off của mọi thay đổi trên `main`.
+
+| Chỉ tiêu | Flat B4 | Nhánh 5 macro — top v24 |
+|---|---:|---:|
+| Fmax theo STA, gồm đường I/O, làm tròn xuống | **91,12 MHz** | **94,22 MHz** |
+| Power TT, RC nominal | 0,50276 mW | 0,48867 mW |
+| Power SS, RC nominal | 0,40166 mW | 0,38860 mW |
+| Power FF, RC nominal | 0,58520 mW | 0,57274 mW |
+| Die area | 17.954,7 µm² | 17.954,7 µm² |
+| Core area | 16.493,3 µm² | 16.493,3 µm² |
+| Thành phần diện tích | 13.700,6 µm² standard cell | 15.832,7 µm² footprint macro + 380,365 µm² cell top |
+
+- **Fmax:** chạy 9 tổ hợp PVT/RC cho mỗi phương án; Liberty đúng PVT, netlist sau route và SPEF đúng RC. Với macro, đọc cả netlist/SPEF bên trong 5 khối. Giới hạn toàn top do đường **CS → MISO**, với input/output delay max 4 ns, setup/hold uncertainty 0,5/0,1 ns; corner giới hạn SS/max RC. Đây là giới hạn theo SDC layout, không phải tần số Tiny Tapeout hoặc FPGA đã đo.
+- **Power:** OpenSTA 2.7.0, cùng clock **25 MHz**, global activity **0,1**, duty **0,5**, không nạp VCD/SAIF. TT: 25 °C/1,80 V; SS: 100 °C/1,60 V; FF: −40 °C/1,95 V. Giữ riêng các số này với power lịch sử ở mục 3.2 vì giả định activity/phương pháp khác nhau.
+- **Max Baudrate:** bản RTL core được kiểm thử đạt **1.562.500 baud**, 8N1 tại clock 25 MHz, `BAUD=0x0001`; chu kỳ bit **640 ns**. Questa kiểm tra **1.025 khung TX**, **1.024 khung RX**, 256 giá trị byte ở 4 pha RX; **15.371 checks PASS, 0 lỗi**. Đây là một phép kiểm RTL core chung, chưa phải hai phép kiểm post-layout độc lập, chưa kiểm mọi định dạng tại mức baud này và không đại diện thông lượng SPI → UART liên tục.
+- **Macro sign-off bổ sung:** GLS có SDF **16/16 checks × 3 corner PASS**, không timing violation trong phạm vi test; Tiny Tapeout precheck **17/17 PASS**. Negative control xác nhận checker phát hiện lỗi cố ý. Checker commit: `7d2d2ef5261eb1df16d0bc342834d48a8a276881`. Các kết quả này thuộc top v24 đã lưu.
+
+**Trạng thái đóng gói:** commit README này chỉ bổ sung mô tả. Báo cáo gốc mới, testbench Max Baudrate và runner vẫn ở workspace `LAB_APB_UART`, chưa được đưa vào repo. Không thêm liên kết tương đối đến các file chưa tồn tại trong repo.
+
+### 3.5. Các bằng chứng cần bổ sung vào repo
+
+| Nội dung | Vị trí đề xuất trong repo |
+|---|---|
+| Fmax/power: summary JSON, báo cáo 18 case, log, manifest SHA-256 | `sta/ppa_corners_20261218/` |
+| Runner STA/power sau khi sửa đường dẫn cho cấu trúc repo | `sta/run_ppa_corners.py` |
+| Testbench Max Baudrate và runner tương ứng | `dv/unit_tb/uart_max_baud_tb.sv`, `dv/run_max_baud.py` |
+| Kết quả Max Baudrate: `result.json`, `compile.log`, `simulation.log`, `run.do` | `dv/max_baud_results/` |
+| GLS macro, precheck và negative-control logs/manifests | `dv/macro_signoff/` |
+| Views top v24 và 5 macro để tái lập STA/GLS | `layout/hierarchical_5macro/top/final/`, `layout/hierarchical_5macro/macros/<block>/final/` |
+| Báo cáo phương pháp và kết quả bổ sung | `docs/KET_QUA_BO_SUNG_FMAX_POWER_BAUD.md`, `docs/reports/` |
+| Slide Final và PDF tương ứng, nếu công bố bài trình bày | `presentation/` |
+
+Chỉ giữ các run hoàn tất và đúng phiên bản đầu vào. Không đưa thư viện mô phỏng đã biên dịch (`work/`), WLF, UCDB, cache, ảnh preview slide, toàn bộ PDK hoặc bộ test public/hidden vào repo. Footprint macro không tương đương standard-cell area. Formal unbounded vẫn chưa hoàn tất; B1 chưa có kết quả kiểm tra SDC wrapper được xác minh.
 
 ---
 
@@ -143,3 +181,24 @@ klayout /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/lay
 magic -T /home/skun/eda/pdks/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/magic/sky130A.tech \
   /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/layout/final/mag/tt_um_hust_apb_uart.mag
 ```
+
+---
+
+## 5. Đóng góp — Contributing
+
+Các hướng đóng góp gồm hoàn thiện tài liệu, bổ sung testbench và bằng chứng kiểm thử, phân tích STA/PPA, hoặc cải tiến RTL. Khi bổ sung kết quả, ghi rõ phiên bản RTL/netlist, corner, ràng buộc, công cụ và phạm vi PASS/FAIL. Thay đổi RTL cần chạy lại các kiểm tra chịu ảnh hưởng; không gắn kết quả layout cũ cho RTL mới khi chưa xác minh.
+
+Với người có quyền push trực tiếp, một thay đổi chỉ ở README có thể thực hiện như sau:
+
+```bash
+git checkout main
+git pull --ff-only origin main
+
+# Chỉnh sửa và kiểm tra nội dung README.md trước khi stage.
+git diff -- README.md
+git add README.md
+git commit -m "docs: update project README"
+git push origin main
+```
+
+Dùng danh tính Git của người thực hiện; không thay đổi tên/email tác giả chỉ để tạo attribution. Với thay đổi nhiều file, kiểm tra `git status` và stage rõ từng nhóm file liên quan để commit có phạm vi dễ review.
