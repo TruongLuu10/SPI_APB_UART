@@ -1,0 +1,3 @@
+MAX_BAUD_PERIOD bit_ns=640 baud=1562500
+MAX_BAUD_SUMMARY tx_frames=1025 rx_frames=1024 rx_phases=4 checks=15371 errors=0 baud=1562500
+dv/unit_tb/uart_max_baud_tb.sv:119: $finish called at 7093560000 (1ps)

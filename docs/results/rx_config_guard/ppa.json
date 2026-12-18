@@ -1,0 +1,41 @@
+{
+  "run_dir": "/home/runner/work/SPI_APB_UART/SPI_APB_UART/layout/runs/ci",
+  "fmax_MHz": 91.45230207615256,
+  "fmax_publish_MHz": 91.45,
+  "limiting_case": "max_ss_100C_1v60",
+  "power_clock_MHz": 25,
+  "power_RC": "nom",
+  "power_model": {
+    "global_activity": 0.1,
+    "duty": 0.5,
+    "VCD_SAIF": false
+  },
+  "power_nom_rc_mW": {
+    "tt_025C_1v80": 0.507690478,
+    "ss_100C_1v60": 0.40546231299999996,
+    "ff_n40C_1v95": 0.590916839
+  },
+  "area_um2": {
+    "die": 17954.7,
+    "core": 16493.3,
+    "standard_cell_top": 13716.9,
+    "macro_footprint": 0
+  },
+  "stdcell_count_top": 1232,
+  "minimum_hold_ns": 0.20986726839276007,
+  "constraints": "SDC layout: setup/hold uncertainty 0.5/0.1 ns; input/output max 4 ns, min 0 ns; external reset false path; no wrapper derates",
+  "tool": "OpenSTA 2.7.0",
+  "setup_min_ns": 29.065483287312738,
+  "rtl_commit": "5e398cc50f53fdeb94f979fde8b3fb5844d65397",
+  "rtl_run": 50340732241,
+  "gds_run": 50340732292,
+  "physical": {
+    "magic__drc_error__count": 0,
+    "klayout__drc_error__count": 0,
+    "design__lvs_error__count": 0,
+    "route__drc_errors": 0,
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "route__antenna_violation__count": 0
+  }
+}

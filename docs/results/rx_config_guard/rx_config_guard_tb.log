@@ -1,0 +1,2 @@
+GUARD_SUMMARY checks=286 errors=0
+dv/unit_tb/rx_config_guard_tb.sv:95: $finish called at 841600000 (1ps)

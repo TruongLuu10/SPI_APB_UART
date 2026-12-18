@@ -558,7 +558,7 @@ Các điều kiện sau thuộc khối APB/register, không thuộc FSM TX/RX:
 | E1 | `paddr` ngoài tập `{0x00,0x04,0x08,0x0C,0x10,0x14,0x18}` hoặc không căn 4 byte | `pslverr=1`; đọc ngoài bảng trả 0 |
 | E2 | Ghi `RXDATA` hoặc `STAT` | `pslverr=1` |
 | E3 | Ghi `TXDATA` (`pstrb[0]=1`), hoặc ghi `CTRL` với `pstrb[0]=1` và `pwdata[0]=1`, khi `tx_done=0` | `pslverr=1` |
-| E4 | Ghi `CFG` có `pstrb[0]=1`, hoặc ghi `BAUD` có `pstrb[0]`/`pstrb[1]=1`, khi `tx_done=0` hoặc `rx_busy=1` (RTL: + `rx_start_pending=1`) | `pslverr=1` |
+| E4 | Ghi `CFG` có `pstrb[0]=1`, hoặc ghi `BAUD` có `pstrb[0]`/`pstrb[1]=1`, khi `tx_done=0` hoặc `rx_busy=1` (bản RTL của nhóm còn chặn ghi khi `rx_start_pending=1`) | `pslverr=1` |
 | E5 | Ghi `BAUD` làm `div_int` sau cập nhật bằng 0 | `pslverr=1` |
 
 - Ghi lỗi không được tạo xung ghi thanh ghi hoặc kích hoạt hành động.

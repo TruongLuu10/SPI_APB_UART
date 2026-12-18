@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "pvt": "tt",
+      "mode": "-sdftyp",
+      "status": "PASS",
+      "checks": 16,
+      "timing_checks": 2178,
+      "timing_violations": 0,
+      "sdf_sha256": "57b3c29aada650268266642a97d1436a22bf8c4ba36e8cb498b5c38dc7cbca90",
+      "warning_codes": [
+        "vopt-2685",
+        "vopt-2718",
+        "vsim-SDF-16107",
+        "vsim-SDF-3438"
+      ],
+      "warning_count": 94,
+      "unexpected_warning_codes": []
+    },
+    {
+      "pvt": "ss",
+      "mode": "-sdfmax",
+      "status": "PASS",
+      "checks": 16,
+      "timing_checks": 2178,
+      "timing_violations": 0,
+      "sdf_sha256": "a896546843b9bc90db2c84e75ef52d5eec0cee0cd60111b865137a3d1cd5956a",
+      "warning_codes": [
+        "vopt-2685",
+        "vopt-2718",
+        "vsim-SDF-16107",
+        "vsim-SDF-3438"
+      ],
+      "warning_count": 95,
+      "unexpected_warning_codes": []
+    },
+    {
+      "pvt": "ff",
+      "mode": "-sdfmin",
+      "status": "PASS",
+      "checks": 16,
+      "timing_checks": 2178,
+      "timing_violations": 0,
+      "sdf_sha256": "5edc366c9d5640e4b1d9a45a29a6c16580806249ace51cb365bb2b2a2ade6890",
+      "warning_codes": [
+        "vopt-2685",
+        "vopt-2718",
+        "vsim-SDF-16107",
+        "vsim-SDF-3438"
+      ],
+      "warning_count": 94,
+      "unexpected_warning_codes": []
+    }
+  ],
+  "source_sha256": {
+    "primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "tt_um_hust_apb_uart.nl.v": "fd8c104a5eb0d3f69af3ab07414168b5d3118ac3416d96a88a4d2f5cb6d297ec",
+    "tb_b4_gls.sv": "5a6cb94a0618d4f92daf3d299dc39157d8984b34e9acea3d67b3dcc69773494d"
+  }
+}
