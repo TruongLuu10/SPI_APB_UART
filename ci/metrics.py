@@ -17,5 +17,20 @@ for key in ("magic__drc_error__count", "klayout__drc_error__count",
     print(f"- {key} = {value:g}")
     if not math.isfinite(value) or (value < 0 if key.startswith("timing") else value != 0):
         failed.append(key)
+# A missing or stale aggregate must not hide a failing post-route corner.
+for rule in ("max_cap", "max_slew"):
+    count = f"design__{rule}_violation__count"
+    keys = [count] + [
+        f"{count}__corner:{rc}_{pvt}"
+        for rc in ("min", "nom", "max")
+        for pvt in ("tt_025C_1v80", "ss_100C_1v60", "ff_n40C_1v95")
+    ]
+    for key in keys:
+        value = metrics.get(key)
+        if key == count or value != 0:
+            print(f"- {key} = {value}")
+        if value != 0:
+            failed.append(key)
+
 if failed:
     sys.exit("Failed metrics: " + ", ".join(failed))
