@@ -12,6 +12,7 @@ OUT=ROOT/'build/ci/cdc_reset_validation'
 OUT.mkdir(parents=True,exist_ok=True)
 INI=OUT/'modelsim.ini'
 RTL=[ROOT/'rtl'/s.strip() for s in (ROOT/'rtl/rtl.f').read_text().splitlines() if s.strip()]
+RTL_FINGERPRINT=hashlib.sha256(b''.join(hashlib.sha256(f.read_bytes()).digest() for f in RTL)).hexdigest()
 
 def command(args,folder,log,timeout=240):
     folder.mkdir(parents=True,exist_ok=True)
@@ -45,14 +46,14 @@ def simulate(lib,top,name,extra=(),success=None,resume=False):
         text=(folder/'simulation.log').read_text(encoding='utf-8')
         newer=(folder/'simulation.log').stat().st_mtime>=max(f.stat().st_mtime for f in RTL)
         coverage_match=('-nocvg' in text)==('-nocvg' in extra)
-        if cached.get('status')=='PASS' and newer and coverage_match:
+        if cached.get('status')=='PASS' and cached.get('rtl_fingerprint')==RTL_FINGERPRINT and newer and coverage_match:
             cached['reused']=True
             return cached
     rc,text,seconds=command(['vsim','-ini',INI,'-c',f'{lib}.{top}',*extra,
         '-do','onerror {quit -code 1}; onbreak {quit -code 1}; run -all; quit -code 0'],folder,'simulation.log',timeout=180)
     matched=re.search(success or r'PASS\s+\S+\s+checks=(\d+)\s+errors=0',text)
     good=rc==0 and matched is not None and not re.search(r'\*\*\s+(?:Fatal|Error):',text)
-    row={'name':name,'status':'PASS' if good else 'FAIL','returncode':rc,'seconds':seconds}
+    row={'name':name,'status':'PASS' if good else 'FAIL','returncode':rc,'seconds':seconds,'rtl_fingerprint':RTL_FINGERPRINT}
     if matched and matched.lastindex:
         row['checks']=int(matched[1])
     if not good:row['tail']=text[-1600:]
@@ -106,7 +107,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             for row in pool.map(run_case,jobs):results.append(row)
     summary={'rtl_sha256':{str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in RTL},
-        'official_suite_supplied':bool(args.official_suite and not args.unit_only),'functional_covergroups_enabled':not args.no_functional_coverage,'results':results,
+        'external_suite_supplied':bool(args.official_suite and not args.unit_only),'suite_scope':'local supplied public/encrypted-hidden suite; not the instructor grading service','functional_covergroups_enabled':not args.no_functional_coverage,'results':results,
         'total':len(results),'passed':sum(r['status']=='PASS' for r in results),'failed':sum(r['status']!='PASS' for r in results)}
     (OUT/'regression_summary.json').write_text(json.dumps(summary,indent=2))
     print('REGRESSION_SUMMARY',summary['total'],summary['passed'],summary['failed'])

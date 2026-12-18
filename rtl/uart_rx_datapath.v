@@ -28,8 +28,8 @@ module uart_rx_datapath (
     output reg        parity_err,
     output reg        frame_err
 );
-    (* async_reg = "true" *) reg rx_sync1;
-    (* async_reg = "true" *) reg rx_sync2;
+    reg rx_sync1;
+    reg rx_sync2;
     reg rx_sync2_d;
     reg [1:0] rx_sync_valid;
     reg rx_armed;
