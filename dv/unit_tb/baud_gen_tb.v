@@ -1,35 +1,15 @@
 `timescale 1ns / 1ps
 
-////////////////////////////////////////////////////////////////////////////////
-// Module Name: baud_gen_tb
-// Version:     2.0 (Comprehensive DV Suite)
-// Description: Self-checking testbench for fractional baud rate generator.
-//              - Comprehensive verification of 10 standard rates from baudrate.hex
-//              - Strict 1-cycle pulse width check for tick
-//              - Full scoreboard measurement for dynamic baudrate switching (TC03)
-//              - Characterization of counter overrun / hang risk (TC04)
-//              - Strict reset recovery verification checking acc & first L (TC05)
-//              - Corner cases: Max fraction, Min ratio (div=1), Max ratio (div=4095)
-//              - Illegal div_int=0 analysis vs System-level APB Error E5
-////////////////////////////////////////////////////////////////////////////////
-
 module baud_gen_tb;
 
-    // -------------------------------------------------------------------------
-    // Parameters & Clock Definition
-    // -------------------------------------------------------------------------
-    localparam CLK_PERIOD = 40; // 25 MHz system clock (40 ns)
+    localparam CLK_PERIOD = 40;
 
-    // DUT Signals
     reg         pclk;
     reg         presetn;
     reg  [11:0] div_int;
     reg  [3:0]  div_frac;
     wire        tick;
 
-    // -------------------------------------------------------------------------
-    // Instantiate DUT
-    // -------------------------------------------------------------------------
     baud_gen dut (
         .pclk(pclk),
         .presetn(presetn),
@@ -38,26 +18,18 @@ module baud_gen_tb;
         .tick(tick)
     );
 
-    // -------------------------------------------------------------------------
-    // Clock Generation: 25 MHz (Period = 40 ns)
-    // -------------------------------------------------------------------------
     initial pclk = 0;
     always #(CLK_PERIOD / 2) pclk = ~pclk;
 
-    // -------------------------------------------------------------------------
-    // Verification Variables & Scoreboard Tracking
-    // -------------------------------------------------------------------------
     integer total_tests   = 0;
     integer passed_tests  = 0;
     integer failed_tests  = 0;
     integer error_count   = 0;
 
-    // Hex configurations from baudrate.hex
     reg [15:0] hex_config [0:9];
     reg [127:0] rate_name [0:9];
     integer target_baud   [0:9];
 
-    // Scoreboard result arrays for summary reporting
     reg [15:0] res_hex        [0:9];
     integer    res_div_int    [0:9];
     integer    res_div_frac   [0:9];
@@ -68,9 +40,6 @@ module baud_gen_tb;
     real       res_error_pct  [0:9];
     reg [31:0] res_status     [0:9];
 
-    // -------------------------------------------------------------------------
-    // Task: Reset DUT
-    // -------------------------------------------------------------------------
     task reset_dut;
         begin
             @(negedge pclk);
@@ -80,9 +49,6 @@ module baud_gen_tb;
         end
     endtask
 
-    // -------------------------------------------------------------------------
-    // Task: Measure a Sequence of Ticks with Full Scoreboard & Pulse Width Check
-    // -------------------------------------------------------------------------
     task run_scoreboard_ticks;
         input integer num_ticks;
         input [11:0]  cfg_int;
@@ -106,7 +72,7 @@ module baud_gen_tb;
             exp_bit_cycles = (16 * cfg_int) + cfg_frac;
 
             for (tick_idx = 0; tick_idx < num_ticks; tick_idx = tick_idx + 1) begin
-                // Compute expected L for this tick
+
                 ref_sum   = model_acc + cfg_frac;
                 ref_carry = ref_sum[4];
                 ref_L     = cfg_int + ref_carry;
@@ -114,8 +80,6 @@ module baud_gen_tb;
                 elapsed_cycles = 1;
                 @(posedge pclk); #1;
 
-                // Check Pulse-Width / Stuck-at-1:
-                // At cycle 1 of this tick, if ref_L > 1, tick MUST be 0!
                 if (ref_L > 1 && tick === 1'b1) begin
                     $display("[ERROR] Pulse width violation at tick #%0d! tick remained HIGH into cycle 1 of L=%0d at time %0t",
                              tick_idx, ref_L, $time);
@@ -138,7 +102,6 @@ module baud_gen_tb;
                 out_total_cycles = out_total_cycles + elapsed_cycles;
                 bit_accum_cycles = bit_accum_cycles + elapsed_cycles;
 
-                // Check 1: Individual tick period L
                 if (elapsed_cycles !== ref_L) begin
                     $display("[ERROR] Tick #%0d cycle mismatch: expected L=%0d, measured=%0d (time %0t)",
                              tick_idx, ref_L, elapsed_cycles, $time);
@@ -148,7 +111,6 @@ module baud_gen_tb;
 
                 model_acc = ref_sum[3:0];
 
-                // Check 3: 16-tick bit period boundary
                 if (((tick_idx + 1) % 16) == 0) begin
                     if (bit_accum_cycles !== exp_bit_cycles) begin
                         $display("[ERROR] 16-tick bit period mismatch at tick #%0d: expected=%0d, actual=%0d",
@@ -162,9 +124,6 @@ module baud_gen_tb;
         end
     endtask
 
-    // -------------------------------------------------------------------------
-    // Task: Test a Single Baudrate Configuration from File
-    // -------------------------------------------------------------------------
     task test_baud_rate;
         input integer entry_idx;
         input [15:0]  raw_hex;
@@ -190,7 +149,6 @@ module baud_gen_tb;
             $display("[RUN] TC02_%02d: %s | Config: 0x%04X (div_int=%0d, div_frac=%0d) | Ticks: %0d",
                      entry_idx + 1, name_str, raw_hex, cfg_int, cfg_frac, num_ticks_to_test);
 
-            // Apply configuration and reset DUT
             @(negedge pclk);
             div_int  = cfg_int;
             div_frac = cfg_frac;
@@ -209,11 +167,9 @@ module baud_gen_tb;
                 local_errs
             );
 
-            // Compute measured Baud Rate & Error %
             measured_baud_rate = (25000000.0 * (num_ticks_to_test / 16.0)) / total_cycles;
             error_percent = ((measured_baud_rate - baud_target) / baud_target) * 100.0;
 
-            // Store in summary table arrays
             res_hex[entry_idx]        = raw_hex;
             res_div_int[entry_idx]    = cfg_int;
             res_div_frac[entry_idx]   = cfg_frac;
@@ -237,14 +193,11 @@ module baud_gen_tb;
         end
     endtask
 
-    // -------------------------------------------------------------------------
-    // Main Verification Process
-    // -------------------------------------------------------------------------
     integer fd, scan_res, i;
     reg [15:0] val;
 
     initial begin
-        // Initialize waveform dumping
+
         $dumpfile("baud_gen_tb.vcd");
         $dumpvars(0, baud_gen_tb);
 
@@ -253,9 +206,6 @@ module baud_gen_tb;
         $display("          Clock: 25.0 MHz (Period: 40 ns) | Target: Sky130 / Tiny Tapeout");
         $display("================================================================================\n");
 
-        // ---------------------------------------------------------------------
-        // Step 1: Read baudrate.hex
-        // ---------------------------------------------------------------------
         fd = $fopen("baudrate.hex", "r");
         if (fd == 0) fd = $fopen("baud_gen/baudrate.hex", "r");
         if (fd == 0) begin
@@ -270,7 +220,6 @@ module baud_gen_tb;
         end
         $fclose(fd);
 
-        // Assign standard Baud Rate names & target frequencies
         rate_name[0] = "2400 bps";     target_baud[0] = 2400;
         rate_name[1] = "4800 bps";     target_baud[1] = 4800;
         rate_name[2] = "9600 bps";     target_baud[2] = 9600;
@@ -289,9 +238,6 @@ module baud_gen_tb;
         end
         $display("");
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 01: Asynchronous Reset Verification (Strict check on acc & first L)
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC01: Asynchronous Reset Verification (Strict check on acc, cnt, and 1st L)");
         total_tests = total_tests + 1;
@@ -300,7 +246,7 @@ module baud_gen_tb;
         div_frac = 4'd9;
         presetn  = 1'b1;
         #10;
-        presetn  = 1'b0; // Assert asynchronous reset
+        presetn  = 1'b0;
 
         #50;
         if (dut.cnt !== 12'd0 || dut.acc !== 4'd0 || dut.tick !== 1'b0) begin
@@ -309,17 +255,17 @@ module baud_gen_tb;
             failed_tests = failed_tests + 1;
             error_count = error_count + 1;
         end else begin
-            // Hold reset across multiple clock edges
+
             repeat (4) @(posedge pclk);
             if (dut.tick !== 1'b0) begin
                 $display("[FAIL] TC01: tick pulsed during reset!");
                 failed_tests = failed_tests + 1;
                 error_count = error_count + 1;
             end else begin
-                // Deassert reset at negedge pclk
+
                 @(negedge pclk);
                 presetn = 1'b1;
-                // Measure cycles to first tick: must be exactly L_0 = 13
+
                 begin : check_tc01_first_tick
                     integer c_cnt;
                     c_cnt = 1;
@@ -341,9 +287,6 @@ module baud_gen_tb;
             end
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 02_01 to 02_10: Test all 10 configurations in baudrate.hex
-        // ---------------------------------------------------------------------
         for (i = 0; i < 10; i = i + 1) begin
             test_baud_rate(
                 i,
@@ -354,9 +297,6 @@ module baud_gen_tb;
             );
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 03: Dynamic Baudrate Switching with Full Real-Time Scoreboard
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC03: Dynamic Baudrate Switching (115200 -> 9600 -> 921600) with Live Scoreboard");
         total_tests = total_tests + 1;
@@ -366,7 +306,6 @@ module baud_gen_tb;
             integer   dyn_cyc, dyn_errs, tc03_fail;
             tc03_fail = 0;
 
-            // Phase 1: Start at 115200 (0x900D)
             div_int  = 12'd13;
             div_frac = 4'd9;
             reset_dut();
@@ -374,14 +313,12 @@ module baud_gen_tb;
             run_scoreboard_ticks(32, 12'd13, 4'd9, dyn_acc, dyn_cyc, dyn_errs);
             if (dyn_errs != 0) tc03_fail = tc03_fail + 1;
 
-            // Phase 2: Switch on-the-fly to 9600 baud (0xC0A2: div_int=162, div_frac=12)
             @(negedge pclk);
             div_int  = 12'd162;
             div_frac = 4'd12;
             run_scoreboard_ticks(32, 12'd162, 4'd12, dyn_acc, dyn_cyc, dyn_errs);
             if (dyn_errs != 0) tc03_fail = tc03_fail + 1;
 
-            // Phase 3: Switch on-the-fly to 921600 baud (0xB001: div_int=1, div_frac=11)
             @(negedge pclk);
             div_int  = 12'd1;
             div_frac = 4'd11;
@@ -398,9 +335,6 @@ module baud_gen_tb;
             end
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 04: Counter Overrun Characterization (Slow -> Fast Baud Risk)
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC04: Counter Overrun Characterization (cnt > L_new - 1 Rollover Analysis)");
         total_tests = total_tests + 1;
@@ -409,20 +343,16 @@ module baud_gen_tb;
             integer overrun_wait_cyc;
             overrun_wait_cyc = 0;
 
-            // Step 1: Start at 2400 baud (div_int=651)
             div_int  = 12'd651;
             div_frac = 4'd1;
             reset_dut();
 
-            // Step 2: Let cnt count up to 300
             while (dut.cnt < 12'd300) @(posedge pclk);
 
-            // Step 3: At cnt = 300, abruptly change to 921600 baud (div_int=1, div_frac=11 -> L <= 2)
             @(negedge pclk);
             div_int  = 12'd1;
             div_frac = 4'd11;
 
-            // Step 4: Measure how many cycles it takes until tick == 1
             overrun_wait_cyc = 1;
             @(posedge pclk); #1;
             while (dut.tick !== 1'b1) begin
@@ -436,9 +366,6 @@ module baud_gen_tb;
             passed_tests = passed_tests + 1;
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 05: Strict Mid-Operation Reset Recovery
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC05: Strict Mid-Operation Reset Recovery (Assert reset at cnt=7, acc>0)");
         total_tests = total_tests + 1;
@@ -452,32 +379,26 @@ module baud_gen_tb;
             div_frac = 4'd9;
             reset_dut();
 
-            // Run until cnt == 7 and acc > 0
             while (!(dut.cnt == 12'd7 && dut.acc > 4'd0)) @(posedge pclk);
 
-            // Assert asynchronous reset
             #5;
             presetn = 1'b0;
             #50;
 
-            // Verify registers are cleared immediately
             if (dut.cnt !== 12'd0 || dut.acc !== 4'd0 || dut.tick !== 1'b0) begin
                 $display("[FAIL] TC05: Registers not cleared during mid-operation reset! cnt=%0d, acc=%0d",
                          dut.cnt, dut.acc);
                 tc05_errs = tc05_errs + 1;
             end
 
-            // Release reset
             @(negedge pclk);
             presetn = 1'b1;
 
-            // Verify acc is 0 right after reset deassertion
             if (dut.acc !== 4'd0) begin
                 $display("[FAIL] TC05: acc is not 0 after reset release! Got %0d", dut.acc);
                 tc05_errs = tc05_errs + 1;
             end
 
-            // Measure cycles to first tick: expected exactly 13
             first_l_cyc = 1;
             @(posedge pclk); #1;
             while (dut.tick !== 1'b1) begin
@@ -490,7 +411,6 @@ module baud_gen_tb;
                 tc05_errs = tc05_errs + 1;
             end
 
-            // Verify acc has accumulated to 9
             if (dut.acc !== 4'd9) begin
                 $display("[FAIL] TC05: acc after first tick is %0d (expected 9)!", dut.acc);
                 tc05_errs = tc05_errs + 1;
@@ -505,9 +425,6 @@ module baud_gen_tb;
             end
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 06: Corner Case — Max Fraction (div_frac = 15)
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC06: Corner Case — Maximum Fraction (div_int=10, div_frac=15 -> 15/16 carry)");
         total_tests = total_tests + 1;
@@ -522,7 +439,6 @@ module baud_gen_tb;
 
             run_scoreboard_ticks(32, 12'd10, 4'd15, c6_acc, c6_cyc, c6_errs);
 
-            // 32 ticks with div_int=10, div_frac=15: each 16 ticks = 16*10 + 15 = 175 cycles. Total for 32 = 350 cycles.
             if (c6_errs == 0 && c6_cyc === 350) begin
                 passed_tests = passed_tests + 1;
                 $display("[PASS] TC06: Max Fraction verified. Total cycles for 32 ticks = %0d (expected 350).", c6_cyc);
@@ -533,9 +449,6 @@ module baud_gen_tb;
             end
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 07: Corner Case — Minimum Division Ratio (div_int=1, div_frac=0)
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC07: Corner Case — Minimum Division Ratio (div_int=1, div_frac=0 -> L=1 constant)");
         total_tests = total_tests + 1;
@@ -547,7 +460,6 @@ module baud_gen_tb;
             div_frac = 4'd0;
             reset_dut();
 
-            // When L=1, tick should be 1 on EVERY clock edge!
             for (c7_cyc = 0; c7_cyc < 32; c7_cyc = c7_cyc + 1) begin
                 @(posedge pclk); #1;
                 if (dut.tick !== 1'b1) begin
@@ -565,9 +477,6 @@ module baud_gen_tb;
             end
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 08: Corner Case — Maximum Division Ratio (div_int=4095, div_frac=15)
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC08: Corner Case — Maximum Division Ratio (div_int=4095, div_frac=15 -> L up to 4096)");
         total_tests = total_tests + 1;
@@ -580,7 +489,6 @@ module baud_gen_tb;
             reset_dut();
             c8_acc = 4'd0;
 
-            // Test 16 ticks (1 bit): total cycles = 16 * 4095 + 15 = 65535
             run_scoreboard_ticks(16, 12'd4095, 4'd15, c8_acc, c8_cyc, c8_errs);
 
             if (c8_errs == 0 && c8_cyc === 65535) begin
@@ -593,9 +501,6 @@ module baud_gen_tb;
             end
         end
 
-        // ---------------------------------------------------------------------
-        // TESTCASE 09: Illegal Configuration & APB Scope Analysis (div_int = 0)
-        // ---------------------------------------------------------------------
         $display("--------------------------------------------------------------------------------");
         $display("[RUN] TC09: Illegal Configuration & APB Scope Analysis (div_int=0, div_frac=0)");
         total_tests = total_tests + 1;
@@ -606,7 +511,6 @@ module baud_gen_tb;
             div_frac = 4'd0;
             reset_dut();
 
-            // Observe 50 clock cycles: tick should never go high because L-1 = 13'h1FFF != 12-bit cnt
             for (c9_cyc = 0; c9_cyc < 50; c9_cyc = c9_cyc + 1) begin
                 @(posedge pclk); #1;
             end
@@ -616,9 +520,6 @@ module baud_gen_tb;
             passed_tests = passed_tests + 1;
         end
 
-        // ---------------------------------------------------------------------
-        // FINAL VERIFICATION REPORT & SUMMARY TABLE
-        // ---------------------------------------------------------------------
         $display("\n=========================================================================================================");
         $display("                             BAUD_GEN COMPREHENSIVE VERIFICATION REPORT (v2.0)                          ");
         $display("=========================================================================================================");
