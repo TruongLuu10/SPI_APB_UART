@@ -64,8 +64,7 @@ module uart_rx_fsm (
             end
 
             RX_START: begin
-                // rx_busy rises only after the start bit is confirmed low at
-                // tick 8. Before that point the candidate may be a glitch.
+                // Assert rx_busy only after confirming a low start bit at tick 8.
                 busy_write = 1'b1;
                 busy_value = rx_busy;
                 if (tick) begin

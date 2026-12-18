@@ -203,5 +203,4 @@ module uart_tx_fsm (
             end
         end
     end
-
 endmodule

@@ -57,15 +57,13 @@ module uart_rx_datapath (
     assign p_calc_odd = ~p_calc_even;
     assign p_expected = frame_par_type ? p_calc_even : p_calc_odd;
 
-    // After reset, wait until the synchronized input has returned high before
-    // accepting a falling edge. This prevents the low remainder of an aborted
-    // frame from being mistaken for a new start bit after soft reset.
+    // After reset, require idle-high before accepting a falling edge.
     assign rx_falling_edge = rx_armed &&
                              (rx_sync2_d == 1'b1) &&
                              (rx_sync2 == 1'b0);
     assign rx_sample = rx_sync2;
 
-    // tick_cnt is zero based: count 7 is the eighth oversampling tick.
+    // Zero-based count 7 marks the eighth oversampling tick.
     assign tick_mid = (tick_cnt == 4'd7);
     assign tick_last = (tick_cnt == 4'd15);
     assign data_last = !(bit_idx < (frame_len - 1'b1));
@@ -96,8 +94,7 @@ module uart_rx_datapath (
             rx_sync2_d <= rx_sync2;
 
             if (!rx_armed) begin
-                // Qualify idle for two clocks so the synchronizer's reset value
-                // cannot arm the receiver while the external line is still low.
+                // Qualify idle for two clocks to reject the synchronizer reset value.
                 if (rx_sync1 && rx_sync2) begin
                     if (idle_high_seen) begin
                         rx_armed <= 1'b1;

@@ -1,4 +1,3 @@
-// UART transmitter FSMD wrapper; external interface retained.
 module uart_tx (
     input wire        pclk,
     input wire        presetn,

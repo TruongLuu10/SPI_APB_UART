@@ -93,5 +93,4 @@ module uart_tx_datapath (
             end
         end
     end
-
 endmodule

@@ -1,4 +1,3 @@
-// UART receiver FSMD wrapper; external interface retained.
 module uart_rx (
     input wire        pclk,
     input wire        presetn,
