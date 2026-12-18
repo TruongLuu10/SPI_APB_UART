@@ -21,8 +21,8 @@ esac
 tb=$1
 shift
 if [[ $tb == baud_gen_tb ]]; then cp dv/unit_tb/baudrate.hex "$out/"; fi
-iverilog -g2012 -I dv/unit_tb -s "$tb" -o "$out/$tb.vvp" "${files[@]}" "dv/unit_tb/$tb.v"
+iverilog -g2012 -DCI_WAVES -I dv/unit_tb -s "$tb" -o "$out/$tb.vvp" "${files[@]}" "dv/unit_tb/$tb.v"
 cd "$out"
-timeout 300 vvp -N "$tb.vvp" "$@" > "$tb.log" 2>&1 || { tail -40 "$tb.log"; exit 1; }
+timeout 600 vvp -N "$tb.vvp" "$@" > "$tb.log" 2>&1 || { tail -40 "$tb.log"; exit 1; }
 tail -12 "$tb.log"
 grep -Eq "$ok" "$tb.log" || { echo "Missing success summary for $tb" >&2; exit 1; }

@@ -15,6 +15,29 @@ Thiết kế ngoại vi **APB4 UART** tích hợp cầu giao tiếp **SPI Mode-0
 
 ---
 
+## GitHub Actions
+
+Xem [các lần chạy](https://github.com/TruongLuu10/SPI_APB_UART/actions) và tải kết quả ở mục **Artifacts** của từng lần chạy.
+
+| Workflow | Khi chạy | Nội dung |
+|---|---|---|
+| Tiny Tapeout RTL | Push, pull request hoặc thủ công | Verilator, tổng hợp Yosys và 7 testbench Icarus. Lưu log và VCD cho baud generator, SPI bridge và wrapper trong 7 ngày. |
+| SKY130 GDS | Push thay đổi RTL, cấu hình layout, SDC, workflow GDS, script kiểm tra chỉ số hoặc chạy thủ công | LibreLane tạo macro mới trong `layout/runs/ci`. Lưu GDS, LEF, metrics và log trong 14 ngày. |
+| Design documentation | Thay đổi README, docs, workflow tài liệu hoặc chạy thủ công | Dựng HTML bằng Pandoc và lưu gói tài liệu trong 14 ngày. |
+
+Chạy lại từ thư mục gốc trên Linux với Bash, Icarus Verilog, Verilator và Yosys.
+
+```bash
+bash ci/check.sh lint
+for file in dv/unit_tb/*_tb.v; do
+  bash ci/check.sh "$(basename "$file" .v)" || exit 1
+done
+```
+
+Kết quả nằm trong `build/ci/`. Mỗi bài mô phỏng phải kết thúc trong 600 giây, trả mã thành công và in đúng tổng kết PASS. Để thử đường báo lỗi, chạy `bash ci/check.sh spi2apb_tb +INJECT_FAILURE` và kiểm tra mã thoát khác 0. Lint bỏ qua hai nhóm cảnh báo `PINCONNECTEMPTY` và `UNUSEDSIGNAL`.
+
+Workflow GDS kiểm tra file GDS, DRC của router, Magic và KLayout, LVS, setup và hold slack. Trước khi nộp cần xem thêm `warning.log`, các giới hạn điện dung và slew trong `metrics.json`, cùng kết quả precheck của Tiny Tapeout. Workflow không tự nộp thiết kế.
+
 ## 1. Công nghệ & Môi trường phát triển (Tech Stack & EDA Flow)
 
 | Thành phần | Công cụ / Phiên bản / Cấu hình |

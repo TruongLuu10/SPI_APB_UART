@@ -1,6 +1,12 @@
 `timescale 1ns/1ps
 // End-to-end tests use only Tiny Tapeout public pins and the specified frame.
 module tt_um_hust_apb_uart_tb;
+    `ifdef CI_WAVES
+    initial begin
+        $dumpfile("tt_um_hust_apb_uart_tb.vcd");
+        $dumpvars(1, tt_um_hust_apb_uart_tb);
+    end
+    `endif
     reg clk=0;
     always #20 clk=~clk;
     reg rst_n=0, ena=1;

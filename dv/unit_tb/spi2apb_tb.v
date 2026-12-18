@@ -1,6 +1,12 @@
 `timescale 1ns/1ps
 // Black-box transport checks derived from specification section 9.
 module spi2apb_tb;
+    `ifdef CI_WAVES
+    initial begin
+        $dumpfile("spi2apb_tb.vcd");
+        $dumpvars(1, spi2apb_tb);
+    end
+    `endif
     reg pclk = 0;
     always #20 pclk = ~pclk;
     reg presetn = 0;
