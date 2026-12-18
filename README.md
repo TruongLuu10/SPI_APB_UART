@@ -2,6 +2,17 @@
 
 Thiết kế ngoại vi **APB4 UART** tích hợp cầu giao tiếp **SPI Mode-0 (`spi2apb`)** đóng gói theo chuẩn **Tiny Tapeout `1×1` (`tt_um_hust_apb_uart`)** trên công nghệ **SkyWater SKY130A** (`sky130_fd_sc_hd`), tần số hoạt động **25 MHz** (`40 ns`).
 
+## Thông tin nhóm
+
+- **Khóa:** EDABK Digital Design 2026
+- **Nhóm:** TMN-EDABK
+- **Thành viên:**
+  - Lưu Duy Trường (K68)
+  - Đặng Tuấn Minh (K69)
+  - Nguyễn Tuấn Nam (K69)
+- **Mentor:** Nguyễn Đức Tự (K67)
+- **Giảng viên hướng dẫn:** Assoc. Prof. Nguyễn Đức Minh
+
 ---
 
 ## 1. Công nghệ & Môi trường phát triển (Tech Stack & EDA Flow)
