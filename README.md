@@ -21,7 +21,7 @@ Thiết kế ngoại vi **APB4 UART** tích hợp cầu giao tiếp **SPI Mode-0
 |---|---|
 | **PDK & Thư viện cell** | SkyWater `sky130A` — Standard cells `sky130_fd_sc_hd` |
 | **Khung tích hợp** | Tiny Tapeout `1×1` macro (`tt_um_hust_apb_uart`), clock `25 MHz` |
-| **Hệ điều hành & Shell** | Windows 11 + **WSL2 (Ubuntu)** + **Nix Flake** (`/home/skun/librelane`) |
+| **Hệ điều hành & Shell** | Windows 11 + **WSL2 (Ubuntu)** + **Nix Flake** (thư mục cài LibreLane do `LIBRELANE_DIR` chỉ định) |
 | **RTL Synthesis & PnR Flow** | **LibreLane** (Yosys, OpenROAD, TritonRoute, OpenSTA) |
 | **Physical Verification & Sign-off** | **Magic** (DRC), **KLayout** (FEOL/BEOL/offgrid/pin/area DRC), **Netgen** (LVS), Antenna check, Tiny Tapeout `precheck.py` |
 | **Lint & Formal Equivalence** | **Verilator** (`--lint-only -Wall`), **Yosys** (`0.62`), **SymbiYosys (`sby` / `abc pdr`)**, **EQY** |
@@ -163,34 +163,69 @@ vvp sim_apb_uart.vvp
 python .\dv\gls_sdf\run_b4_gls.py
 ```
 
-### 4.3. Chạy Lint & Formal trong WSL (`nix develop /home/skun/librelane`)
-```bash
+### 4.3. Chạy Lint & Formal trong WSL
+
+Mở PowerShell tại **thư mục gốc repo đã clone**, rồi vào WSL:
+
+```powershell
 wsl -d Ubuntu
-nix develop /home/skun/librelane
-cd /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github
+```
+
+Trong WSL, xác định lại thư mục gốc repo và vào môi trường công cụ. Ví dụ dưới đây giả sử LibreLane được cài ở `$HOME/librelane`; đổi `LIBRELANE_DIR` theo máy của bạn. Thư mục LibreLane là nơi cài công cụ, không phải thư mục dự án.
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+export LIBRELANE_DIR="$HOME/librelane"
+nix develop "$LIBRELANE_DIR"
+```
+
+Sau khi vào Nix shell, chạy tại gốc repo:
+
+```bash
 
 # Verilator lint
 verilator --lint-only -Wall -Irtl --top-module tt_um_hust_apb_uart rtl/*.v
 
-# Formal bounded equivalence (15 chu kỳ)
-cd formal && yosys -s yosys_bmc.ys
+# Formal bounded equivalence (15 chu kỳ); subshell giữ nguyên thư mục hiện tại.
+(cd formal && yosys -s yosys_bmc.ys)
 ```
 
 ### 4.4. Xem Layout trên WSL (OpenROAD GUI / KLayout / Magic)
+
+Dùng môi trường WSL/Nix đã thiết lập ở đầu mục 4.3. **Các đường dẫn `layout/...` dưới đây là đường dẫn tương đối từ gốc repo**, nên không phụ thuộc ổ đĩa hoặc tên thư mục chứa bản clone. Chạy riêng từng công cụ; lệnh GUI có thể giữ terminal cho đến khi đóng cửa sổ.
+
+**OpenROAD:** mở GUI từ gốc repo:
+
 ```bash
-wsl -d Ubuntu
-nix develop /home/skun/librelane
-
-# 1. OpenROAD GUI (mở .odb, trong console chạy read_db)
+cd "$(git rev-parse --show-toplevel)"
 openroad -gui -no_init
-# read_db /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/layout/final/odb/tt_um_hust_apb_uart.odb
+```
 
-# 2. KLayout (mở .gds)
-klayout /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/layout/final/gds/tt_um_hust_apb_uart.gds
+Trong console **Tcl của OpenROAD**, nạp database:
 
-# 3. Magic (mở .mag)
-magic -T /home/skun/eda/pdks/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/magic/sky130A.tech \
-  /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/layout/final/mag/tt_um_hust_apb_uart.mag
+```tcl
+read_db {layout/final/odb/tt_um_hust_apb_uart.odb}
+```
+
+**KLayout:** mở GDS từ Bash/WSL tại gốc repo:
+
+```bash
+klayout layout/final/gds/tt_um_hust_apb_uart.gds
+```
+
+**Magic:** cần thêm đường dẫn tới PDK được cài trên máy. Đặt `PDK_ROOT` tới thư mục **chứa `sky130A/`**; nếu dùng Ciel, đây thường là thư mục phiên bản PDK đã chọn. Biến này có thể trỏ tới bất kỳ vị trí cài đặt phù hợp nào, không cần giống máy phát triển ban đầu.
+
+```bash
+# Chỉ cần đặt nếu môi trường chưa khai báo đúng PDK_ROOT.
+# Thay giá trị ví dụ này bằng thư mục PDK thực tế của bạn.
+export PDK_ROOT="/duong/dan/thu_muc_chua_sky130A"
+```
+
+Sau khi `PDK_ROOT` đã đúng, chạy:
+
+```bash
+magic -T "${PDK_ROOT:?Hay dat PDK_ROOT toi thu muc chua sky130A}/sky130A/libs.tech/magic/sky130A.tech" \
+  layout/final/mag/tt_um_hust_apb_uart.mag
 ```
 
 ---
