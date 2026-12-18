@@ -79,6 +79,7 @@ module apb_regs_tb;
         .soft_rst      (soft_rst)
     );
 
+    // Drive on falling edges so inputs are stable at the DUT sampling edge.
     initial pclk = 1'b0;
     always #20 pclk = ~pclk;
 
@@ -118,7 +119,7 @@ module apb_regs_tb;
         input        exp_err;
         begin
 
-            @(posedge pclk);
+            @(negedge pclk);
             psel    <= 1'b1;
             penable <= 1'b0;
             pwrite  <= 1'b1;
@@ -126,7 +127,7 @@ module apb_regs_tb;
             pwdata  <= data;
             pstrb   <= strb;
 
-            @(posedge pclk);
+            @(negedge pclk);
             penable <= 1'b1;
             #1;
             if (pready !== 1'b1 || pslverr !== exp_err) begin
@@ -134,7 +135,7 @@ module apb_regs_tb;
                 tc_pass = 1'b0;
             end
 
-            @(posedge pclk);
+            @(negedge pclk);
             apb_idle();
         end
     endtask
@@ -146,14 +147,14 @@ module apb_regs_tb;
         input        check_data;
         begin
 
-            @(posedge pclk);
+            @(negedge pclk);
             psel    <= 1'b1;
             penable <= 1'b0;
             pwrite  <= 1'b0;
             paddr   <= addr;
             pstrb   <= 4'b0000;
 
-            @(posedge pclk);
+            @(negedge pclk);
             penable <= 1'b1;
             #1;
             if (pready !== 1'b1 || pslverr !== exp_err) begin
@@ -165,7 +166,7 @@ module apb_regs_tb;
                 tc_pass = 1'b0;
             end
 
-            @(posedge pclk);
+            @(negedge pclk);
             apb_idle();
         end
     endtask
@@ -184,16 +185,17 @@ module apb_regs_tb;
         parity_err_in = 1'b0;
         frame_err_in  = 1'b0;
 
-        repeat (5) @(posedge pclk);
+        repeat (5) @(negedge pclk);
         presetn = 1'b1;
-        repeat (5) @(posedge pclk);
+        repeat (5) @(negedge pclk);
 
         $display("--- NHÓM A: RESET, REGISTER MAP & APB PROTOCOL ---");
 
         tc_pass = 1'b1;
         presetn = 1'b0;
-        repeat (3) @(posedge pclk);
+        repeat (3) @(negedge pclk);
         presetn = 1'b1;
+        @(posedge pclk); // Sample after the reset-release hold clears.
         #1;
         if (pready !== 1'b1 || pslverr !== 1'b0 || prdata !== 32'h0) tc_pass = 1'b0;
         if (tx_data !== 8'h00 || start_tx !== 1'b0 || soft_rst !== 1'b0 || irq !== 1'b0) tc_pass = 1'b0;
@@ -217,7 +219,7 @@ module apb_regs_tb;
         report_result("TC_APB_03: RFU Read-Zero Integrity", tc_pass);
 
         tc_pass = 1'b1;
-        @(posedge pclk);
+        @(negedge pclk);
 
         if (prdata !== 32'h0 || pslverr !== 1'b0) tc_pass = 1'b0;
 
@@ -225,27 +227,27 @@ module apb_regs_tb;
         #1;
         if (prdata !== 32'h0 || pslverr !== 1'b0) tc_pass = 1'b0;
 
-        @(posedge pclk);
+        @(negedge pclk);
         penable = 1'b1;
         #1;
         if (prdata !== 32'h0000_900D || pslverr !== 1'b0) tc_pass = 1'b0;
-        @(posedge pclk);
+        @(negedge pclk);
         apb_idle();
         report_result("TC_APB_04: Timing SETUP/ACCESS/IDLE Isolation", tc_pass);
 
         tc_pass = 1'b1;
-        @(posedge pclk);
+        @(negedge pclk);
 
         psel = 1'b1; penable = 1'b0; pwrite = 1'b1; paddr = 12'h000; pwdata = 32'h5A; pstrb = 4'b0001;
-        @(posedge pclk);
+        @(negedge pclk);
         penable = 1'b1;
-        @(posedge pclk);
+        @(negedge pclk);
         penable = 1'b0; pwrite = 1'b0; paddr = 12'h000;
-        @(posedge pclk);
+        @(negedge pclk);
         penable = 1'b1;
         #1;
         if (prdata !== 32'h5A || pslverr !== 1'b0) tc_pass = 1'b0;
-        @(posedge pclk);
+        @(negedge pclk);
         apb_idle();
         report_result("TC_APB_05: Back-to-Back APB Transfers", tc_pass);
 
@@ -347,7 +349,7 @@ module apb_regs_tb;
 
         apb_write(12'h000, 32'h88, 4'b0001, 1'b1);
 
-        tx_done = 1'b0; @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         report_result("TC_APB_20: E3 Write TXDATA when Launch Pending", tc_pass);
 
         tc_pass = 1'b1;
@@ -359,7 +361,7 @@ module apb_regs_tb;
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b1);
-        tx_done = 1'b0; @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         report_result("TC_APB_22: E3 Start TX when Launch Pending", tc_pass);
 
         tc_pass = 1'b1;
@@ -375,7 +377,7 @@ module apb_regs_tb;
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
         apb_write(12'h014, 32'h900D, 4'b0011, 1'b1);
-        tx_done = 1'b0; @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         report_result("TC_APB_25: E4 Write BAUD when Launch Pending", tc_pass);
 
         tc_pass = 1'b1;
@@ -399,52 +401,52 @@ module apb_regs_tb;
 
         tc_pass = 1'b1;
         apb_write(12'h000, 32'hA5, 4'b0001, 1'b0);
-        @(posedge pclk);
+        @(negedge pclk);
 
         psel = 1'b1; penable = 1'b0; pwrite = 1'b1; paddr = 12'h00C; pwdata = 32'h01; pstrb = 4'b0001;
-        @(posedge pclk);
+        @(negedge pclk);
         penable = 1'b1;
-        @(posedge pclk);
+        @(negedge pclk);
         apb_idle();
         #1;
         if (start_tx !== 1'b1) begin
             $display("    start_tx pulse did not assert!");
             tc_pass = 1'b0;
         end
-        @(posedge pclk);
+        @(negedge pclk);
         #1;
         if (start_tx !== 1'b0) begin
             $display("    start_tx pulse did not deassert after 1 cycle!");
             tc_pass = 1'b0;
         end
 
-        tx_done = 1'b0; @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         report_result("TC_APB_29: TX Start 1-Cycle Pulse Width", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
-        repeat (3) @(posedge pclk);
+        repeat (3) @(negedge pclk);
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b1);
-        tx_done = 1'b0; @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         report_result("TC_APB_30: Launch Pending Guard Window", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
         tx_done = 1'b0;
-        @(posedge pclk);
+        @(negedge pclk);
         #1;
 
         tx_done = 1'b1;
-        @(posedge pclk);
+        @(negedge pclk);
         apb_write(12'h000, 32'h33, 4'b0001, 1'b0);
         report_result("TC_APB_31: Launch Pending Clear on tx_done Handshake", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
-        tx_done = 1'b0; repeat (5) @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; repeat (5) @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         apb_write(12'h000, 32'h44, 4'b0001, 1'b0);
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
-        tx_done = 1'b0; @(posedge pclk); tx_done = 1'b1; @(posedge pclk);
+        tx_done = 1'b0; @(negedge pclk); tx_done = 1'b1; @(negedge pclk);
         report_result("TC_APB_32: Next Frame Launch after Completion", tc_pass);
 
         tc_pass = 1'b1;
@@ -467,7 +469,7 @@ module apb_regs_tb;
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h01, 4'b0001, 1'b0);
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
-        repeat (4) @(posedge pclk);
+        repeat (4) @(negedge pclk);
 
         apb_write(12'h000, 32'h55, 4'b0001, 1'b0);
         report_result("TC_APB_35: Soft Reset Clears Launch Pending", tc_pass);
@@ -475,7 +477,7 @@ module apb_regs_tb;
         $display("\n--- NHÓM E: RX DATA, CỜ TRẠNG THÁI & RACE ---");
 
         tc_pass = 1'b1;
-        rx_data_in = 8'h5A; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
+        rx_data_in = 8'h5A; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
         #1;
         if (rx_done !== 1'b1 || rts_n !== 1'b1) tc_pass = 1'b0;
         apb_read(12'h004, 32'h5A, 1'b0, 1'b1);
@@ -483,16 +485,16 @@ module apb_regs_tb;
 
         tc_pass = 1'b1;
         rx_data_in = 8'h66; parity_err_in = 1'b1; frame_err_in = 1'b1;
-        rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0; parity_err_in = 1'b0; frame_err_in = 1'b0;
+        rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0; parity_err_in = 1'b0; frame_err_in = 1'b0;
         #1;
         if (parity_err !== 1'b1 || frame_err !== 1'b1) tc_pass = 1'b0;
         apb_read(12'h004, 32'h66, 1'b0, 1'b1);
         report_result("TC_APB_37: RX Error Flags Latching", tc_pass);
 
         tc_pass = 1'b1;
-        rx_data_in = 8'h5A; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
-        @(posedge pclk);
-        rx_data_in = 8'hFF; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
+        rx_data_in = 8'h5A; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
+        @(negedge pclk);
+        rx_data_in = 8'hFF; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
         #1;
         if (overrun !== 1'b1 || rx_done !== 1'b1) tc_pass = 1'b0;
         apb_read(12'h004, 32'h5A, 1'b0, 1'b1);
@@ -508,11 +510,11 @@ module apb_regs_tb;
 
         tc_pass = 1'b1;
 
-        rx_data_in = 8'h11; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
-        @(posedge pclk);
+        rx_data_in = 8'h11; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
+        @(negedge pclk);
 
         psel = 1'b1; penable = 1'b0; pwrite = 1'b0; paddr = 12'h004;
-        @(posedge pclk);
+        @(negedge pclk);
 
         penable = 1'b1;
         rx_data_in = 8'h22; rx_valid = 1'b1;
@@ -522,7 +524,7 @@ module apb_regs_tb;
             $display("    Race Fail: prdata did not return old byte!");
             tc_pass = 1'b0;
         end
-        @(posedge pclk);
+        @(negedge pclk);
         apb_idle();
         rx_valid = 1'b0;
         #1;
@@ -538,7 +540,7 @@ module apb_regs_tb;
         rx_data_in = 8'h77; rx_valid = 1'b1;
 
         psel = 1'b1; penable = 1'b1; pwrite = 1'b0; paddr = 12'h008;
-        @(posedge pclk);
+        @(negedge pclk);
         apb_idle(); rx_valid = 1'b0;
         apb_read(12'h004, 32'h77, 1'b0, 1'b1);
         report_result("TC_APB_41: rx_valid with Unrelated APB Transfer", tc_pass);
@@ -548,7 +550,7 @@ module apb_regs_tb;
         apb_write(12'h008, 32'h40, 4'b0001, 1'b0);
         #1; if (rts_n !== 1'b1) tc_pass = 1'b0;
 
-        rx_data_in = 8'h12; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
+        rx_data_in = 8'h12; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
         #1; if (rts_n !== 1'b1) tc_pass = 1'b0;
 
         apb_write(12'h008, 32'h00, 4'b0001, 1'b0);
@@ -561,8 +563,8 @@ module apb_regs_tb;
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
 
-        rx_data_in = 8'hE5; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
-        repeat (3) @(posedge pclk);
+        rx_data_in = 8'hE5; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
+        repeat (3) @(negedge pclk);
         #1;
         if (rx_done !== 1'b0) tc_pass = 1'b0;
         report_result("TC_APB_43: RX Event Discarded during Soft Reset", tc_pass);
@@ -572,41 +574,41 @@ module apb_regs_tb;
         tc_pass = 1'b1;
 
         apb_write(12'h018, 32'h01, 4'b0001, 1'b0);
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b1) tc_pass = 1'b0;
         apb_write(12'h018, 32'h00, 4'b0001, 1'b0);
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b0) tc_pass = 1'b0;
 
         apb_write(12'h018, 32'h02, 4'b0001, 1'b0);
-        rx_data_in = 8'h88; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
-        repeat (2) @(posedge pclk);
+        rx_data_in = 8'h88; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b1) tc_pass = 1'b0;
         apb_read(12'h004, 32'h88, 1'b0, 1'b1);
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b0) tc_pass = 1'b0;
         report_result("TC_APB_44: Individual IRQ Sources Enable/Trigger", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h018, 32'h03, 4'b0001, 1'b0);
-        rx_data_in = 8'h99; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
-        repeat (2) @(posedge pclk);
+        rx_data_in = 8'h99; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b1) tc_pass = 1'b0;
         apb_read(12'h004, 32'h99, 1'b0, 1'b1);
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b1) tc_pass = 1'b0;
         apb_write(12'h018, 32'h00, 4'b0001, 1'b0);
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b0) tc_pass = 1'b0;
         report_result("TC_APB_45: Multiple Concurrent IRQ Sources", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h018, 32'h04, 4'b0001, 1'b0);
-        rx_data_in = 8'h13; parity_err_in = 1'b1; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0; parity_err_in = 1'b0;
-        repeat (2) @(posedge pclk);
+        rx_data_in = 8'h13; parity_err_in = 1'b1; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0; parity_err_in = 1'b0;
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b1) tc_pass = 1'b0;
         apb_read(12'h004, 32'h13, 1'b0, 1'b1);
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         #1; if (irq !== 1'b0) tc_pass = 1'b0;
         apb_write(12'h018, 32'h00, 4'b0001, 1'b0);
         report_result("TC_APB_46: IRQ Disable and Clear through Read", tc_pass);
@@ -614,14 +616,14 @@ module apb_regs_tb;
         tc_pass = 1'b1;
         apb_write(12'h018, 32'h01, 4'b0001, 1'b0);
 
-        @(posedge pclk);
+        @(negedge pclk);
         #1;
         if (irq !== 1'b1) begin
             $display("    IRQ 1-cycle latency fail!");
             tc_pass = 1'b0;
         end
         apb_write(12'h018, 32'h00, 4'b0001, 1'b0);
-        @(posedge pclk);
+        @(negedge pclk);
         #1;
         if (irq !== 1'b0) begin
             $display("    IRQ 1-cycle deassert latency fail!");
@@ -636,9 +638,9 @@ module apb_regs_tb;
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
         #1;
         if (soft_rst !== 1'b1) begin $display("    soft_rst cycle 1 fail"); tc_pass = 1'b0; end
-        @(posedge pclk); #1;
+        @(negedge pclk); #1;
         if (soft_rst !== 1'b1) begin $display("    soft_rst cycle 2 fail"); tc_pass = 1'b0; end
-        @(posedge pclk); #1;
+        @(negedge pclk); #1;
         if (soft_rst !== 1'b0) begin $display("    soft_rst did not deassert at cycle 3!"); tc_pass = 1'b0; end
         apb_read(12'h008, 32'h00, 1'b0, 1'b1);
         apb_read(12'h014, 32'h0000_900D, 1'b0, 1'b1);
@@ -650,33 +652,33 @@ module apb_regs_tb;
         #1;
         if (start_tx !== 1'b0) tc_pass = 1'b0;
         tx_done = 1'b1;
-        repeat (3) @(posedge pclk);
+        repeat (3) @(negedge pclk);
         report_result("TC_APB_49: Soft Reset Priority over E3 & start_tx", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
 
         psel = 1'b1; penable = 1'b0; pwrite = 1'b1; paddr = 12'h008; pwdata = 32'h15; pstrb = 4'b0001;
-        @(posedge pclk);
+        @(negedge pclk);
         penable = 1'b1;
         #1;
         if (soft_rst !== 1'b1 || pready !== 1'b1) tc_pass = 1'b0;
-        @(posedge pclk);
+        @(negedge pclk);
         apb_idle();
-        repeat (2) @(posedge pclk);
+        repeat (2) @(negedge pclk);
         apb_read(12'h008, 32'h00, 1'b0, 1'b1);
         report_result("TC_APB_50: APB Write Ignored during Active Soft Reset", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
-        rx_data_in = 8'hBB; rx_valid = 1'b1; @(posedge pclk); rx_valid = 1'b0;
-        repeat (3) @(posedge pclk);
+        rx_data_in = 8'hBB; rx_valid = 1'b1; @(negedge pclk); rx_valid = 1'b0;
+        repeat (3) @(negedge pclk);
         apb_read(12'h004, 32'h00, 1'b0, 1'b1);
         report_result("TC_APB_51: Soft Reset Priority over RX Ingestion", tc_pass);
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
-        repeat (3) @(posedge pclk);
+        repeat (3) @(negedge pclk);
 
         apb_write(12'h008, 32'h07, 4'b0001, 1'b0);
         apb_read(12'h008, 32'h07, 1'b0, 1'b1);
@@ -684,10 +686,10 @@ module apb_regs_tb;
 
         tc_pass = 1'b1;
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
-        @(posedge pclk);
+        @(negedge pclk);
 
         apb_write(12'h00C, 32'h0100, 4'b0010, 1'b0);
-        repeat (3) @(posedge pclk);
+        repeat (3) @(negedge pclk);
         #1;
         if (soft_rst !== 1'b0) tc_pass = 1'b0;
         report_result("TC_APB_53: Soft Reset Counter Boundary & Retrigger", tc_pass);

@@ -1,0 +1,37 @@
+name: Tiny Tapeout RTL
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: rtl-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [lint, apb_regs_tb, baud_gen_tb, uart_tx_rx_tb, apb_uart_tb, apb_uart_spec_matrix_tb, spi2apb_tb, tt_um_hust_apb_uart_tb]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install EDA tools
+        run: |
+          sudo apt-get update -qq
+          if [[ "${{ matrix.target }}" == lint ]]; then
+            sudo apt-get install -y verilator yosys
+          else
+            sudo apt-get install -y iverilog
+          fi
+      - run: bash ci/check.sh "${{ matrix.target }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.target }}
+          path: |
+            build/ci/*.log
+            build/ci/*.vcd
+          retention-days: 7
