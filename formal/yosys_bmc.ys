@@ -1,10 +1,10 @@
-read_verilog /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/LAB_APB_UART/rtl/*.v
+read_verilog rtl/*.v
 prep -top tt_um_hust_apb_uart -flatten
 async2sync
 design -stash gold
 
-read_liberty -ignore_miss_func /home/skun/eda/pdks/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_verilog /mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/LAB_APB_UART/layout/final/nl/tt_um_hust_apb_uart.nl.v
+read_liberty -ignore_miss_func "@LIB@"
+read_verilog "@NET@"
 delete t:sky130_fd_sc_hd__fill_* t:sky130_fd_sc_hd__decap_* t:sky130_fd_sc_hd__tap* t:sky130_fd_sc_hd__diode_*
 prep -top tt_um_hust_apb_uart -flatten
 async2sync

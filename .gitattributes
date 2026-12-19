@@ -1,2 +1,5 @@
 ci/*.sh text eol=lf
 .github/workflows/*.yml text eol=lf
+
+layout/final/** -text
+layout/manifest.sha256 text eol=lf

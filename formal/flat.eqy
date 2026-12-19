@@ -1,0 +1,24 @@
+[options]
+splitnets on
+
+[gold]
+read_verilog rtl/*.v
+prep -top tt_um_hust_apb_uart -flatten
+async2sync
+
+[gate]
+read_liberty -ignore_miss_func "@LIB@"
+read_verilog "@NET@"
+delete t:sky130_fd_sc_hd__fill_* t:sky130_fd_sc_hd__decap_* t:sky130_fd_sc_hd__tap* t:sky130_fd_sc_hd__diode_*
+prep -top tt_um_hust_apb_uart -flatten
+async2sync
+opt -fast
+
+[strategy sat]
+use sat
+depth 10
+
+[strategy pdr]
+use sby
+engine abc pdr
+timeout 60

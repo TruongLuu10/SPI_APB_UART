@@ -89,13 +89,13 @@ tt_um_hust_apb_uart_github/
 │   └── coverage/                      # Báo cáo code coverage (cov_summary_b4_rtl.txt)
 ├── formal/                            # Kiểm tra tương đương hình thức (Yosys BMC, SBY, EQY)
 ├── sta/
-│   ├── constraints/tt_um_hust_apb_uart.sdc
+│   ├── constraints/                  # SDC layout và tt_wrapper.sdc
 │   ├── pre_pnr/                       # STA & Power trước PnR (3 corners)
 │   └── post_pnr/                      # STA & Power sau route (9 corners)
 └── layout/                            # Cấu hình LibreLane, metrics, sign-off & layout final
     ├── config.json
     ├── metrics.json / metrics.csv
-    ├── signoff/precheck_results.md    # Magic DRC, KLayout DRC, Tiny Tapeout 17/17 PASS
+    ├── manifest.sha256                # Mã băm 37 file của bản flat
     └── final/                         # GDS, DEF, LEF, Netlist (.nl.v/.pnl.v), SDF, SPEF, ODB, PNG
 ```
 
@@ -103,80 +103,27 @@ tt_um_hust_apb_uart_github/
 
 ---
 
-## 3. Tổng hợp kết quả đạt được
+## 3. Kết quả bản flat SKY130
 
-### 3.1. Kiểm chứng chức năng (DV), Coverage & GLS có SDF
-- **Code Coverage (DUT — `vcover`):**
-  - **Statement coverage:** **`93.31%` (`321 / 344`)** (`>= 90%`)
-  - **Branch coverage:** **`93.97%` (`187 / 199`)** (`>= 90%`)
-  - Nguồn: [cov_summary_b4_rtl.txt](dv/coverage/cov_summary_b4_rtl.txt)
-- **Gate-Level Simulation có SDF thực (`Questa 2025.2`, netlist `tt_um_hust_apb_uart.nl.v`):**
-  - Annotate đầy đủ **`5,332`** module path delays (`2,722` IOPATH + `2,854` INTERCONNECT) và **`2,151`** timing checks (`478` setup, `478` hold, `239` recovery, `717` width, `239` removal).
-  - Corner `tt` (`-sdftyp`), `ss` (`-sdfmax`), `ff` (`-sdfmin`): **`16/16 checks PASS`, `0` timing violations** ([sim_gls_tt.log](dv/gls_sdf/sim_gls_tt.log), [sim_gls_ss.log](dv/gls_sdf/sim_gls_ss.log), [sim_gls_ff.log](dv/gls_sdf/sim_gls_ff.log)).
-- **Formal Equivalence (`RTL` vs `tt_um_hust_apb_uart.nl.v`):**
-  - **Bounded 15 chu kỳ (`yosys_bmc.ys`):** **PASS** (`SAT proof finished - no model found: SUCCESS!`) ([yosys_bmc.log](formal/yosys_bmc.log)).
-  - **Unbounded `sby` (`abc pdr`):** đạt frame `101` với `0` phản ví dụ trước timeout `120s` ([sby_unbounded_rst.log](formal/sby_unbounded_rst.log)).
+[LibreLane trên main, lần chạy 50505960968](https://github.com/TruongLuu10/SPI_APB_UART/actions/runs/50505960968) tạo [layout/final](layout/final) từ commit `6f84f69`. Tải [GDSII](layout/final/gds/tt_um_hust_apb_uart.gds), [netlist](layout/final/nl/tt_um_hust_apb_uart.nl.v), [SDC sau định tuyến](layout/final/sdc/tt_um_hust_apb_uart.sdc) và [ảnh layout](layout/final/render/tt_um_hust_apb_uart.png). Tại gốc repo, chạy `sha256sum -c layout/manifest.sha256` để kiểm tra 37 file.
 
-### 3.2. Phân tích thời gian tĩnh (STA — `25 MHz` / `40 ns`) & Công suất (Power)
-
-| Giai đoạn | Corners | Setup WS (ns) | Setup Vio | Hold WS (ns) | Hold Vio | Max Cap / Slew Vio | Nguồn |
-|---|---|---:|---:|---:|---:|---:|---|
-| **Pre-PnR** | 3 corners (`tt`, `ss`, `ff`) | `+30.1146` | `0` | `-0.0962` | `15` | `1` / `97` | [pre_pnr/summary.rpt](sta/pre_pnr/summary.rpt) |
-| **Post-PnR** | **9 corners** (`nom`/`min`/`max` × `tt`/`ss`/`ff`) | **`+29.0267`** (`max_ss`) | **`0`** | **`+0.2064`** (`min_ff`) | **`0`** | **`0` / `0`** | [post_pnr/summary.rpt](sta/post_pnr/summary.rpt) |
-
-- **Công suất Post-PnR tại `nom_tt_025C_1v80` (`1.80 V`, `25 °C`):**
-  - **Total:** **`432.16 µW` (`0.4322 mW`)** (Internal `340.55 µW` [78.8%], Switching `91.60 µW` [21.2%], Leakage `8.01 nW`) — Sequential `57.3%`, Clock `39.5%`, Combinational `3.2%` ([power_nom_tt_025C_1v80.rpt](sta/post_pnr/power_nom_tt_025C_1v80.rpt)).
-  - **Giá trị tổng hợp từ `metrics.json`:** **`507.80 µW` (`0.5078 mW`)**, Leakage `16.47 nW`. Không mặc định đây là cùng corner/activity với báo cáo `report_power` ở trên.
-
-### 3.3. Layout & Sign-off (Tiny Tapeout `1×1`)
-- **Diện tích Die / Core:** `17,954.7 µm²` / `16,493.3 µm²`
-- **Standard cell area / Utilization:** `13,700.6 µm²` / **`83.07%`**
-- **Wirelength / Vias:** `28,964 µm` / `8,310` vias
-- **Sign-off:** Route DRC `0`, Magic DRC `0`, KLayout DRC `0`, LVS `0` lỗi, Antenna `0`, Tiny Tapeout Precheck **`17/17 PASS`** ([metrics.json](layout/metrics.json), [precheck_results.md](layout/signoff/precheck_results.md)).
-- **Ảnh render layout (Flat B4):** [tt_um_hust_apb_uart.png](layout/final/render/tt_um_hust_apb_uart.png).
-- **Ảnh & trạng thái phiên bản Hierarchical 5 macro (`tt1x1_top_v24`, `161 × 111.52 µm`):**
-  - Top routed 5 macro: [top_routed_boxes.png](layout/hierarchical_5macro/review/top_routed_boxes.png), [top_routed_detail.png](layout/hierarchical_5macro/review/top_routed_detail.png), [tt1x1_top_v24_render.png](layout/hierarchical_5macro/tt1x1_top_v24_render.png)
-  - Chi tiết 5 macro con (`apb_regs`, `baud_gen`, `spi2apb`, `uart_rx`, `uart_tx`): thư mục [layout/hierarchical_5macro/macros/](layout/hierarchical_5macro/macros/) và [layout_macro_status.json](layout/hierarchical_5macro/layout_macro_status.json).
-
----
-
-### 3.4. Kết quả phân tích bổ sung — 18/12/2026
-
-Các kết quả dưới đây được chạy trên bộ layout **Flat B4** và **hierarchical top v24** đã lưu, cùng bản RTL core dùng trong phiên kiểm thử bổ sung. Đây là kết quả mô phỏng/phân tích ASIC, **chưa đo trên FPGA hoặc silicon**. Commit `db0e165` đã chỉnh sửa RTL/testbench sau bản dùng để tạo các bằng chứng này; chưa xác nhận tương đương hoặc chạy lại toàn bộ regression/PnR cho RTL mới, vì vậy không diễn giải bảng này thành kết quả sign-off của mọi thay đổi trên `main`.
-
-| Chỉ tiêu | Flat B4 | Nhánh 5 macro — top v24 |
-|---|---:|---:|
-| Fmax theo STA, gồm đường I/O, làm tròn xuống | **91,12 MHz** | **94,22 MHz** |
-| Power TT, RC nominal | 0,50276 mW | 0,48867 mW |
-| Power SS, RC nominal | 0,40166 mW | 0,38860 mW |
-| Power FF, RC nominal | 0,58520 mW | 0,57274 mW |
-| Die area | 17.954,7 µm² | 17.954,7 µm² |
-| Core area | 16.493,3 µm² | 16.493,3 µm² |
-| Thành phần diện tích | 13.700,6 µm² standard cell | 15.832,7 µm² footprint macro + 380,365 µm² cell top |
-
-- **Fmax:** chạy 9 tổ hợp PVT/RC cho mỗi phương án; Liberty đúng PVT, netlist sau route và SPEF đúng RC. Với macro, đọc cả netlist/SPEF bên trong 5 khối. Giới hạn toàn top do đường **CS → MISO**, với input/output delay max 4 ns, setup/hold uncertainty 0,5/0,1 ns; corner giới hạn SS/max RC. Đây là giới hạn theo SDC layout, không phải tần số Tiny Tapeout hoặc FPGA đã đo.
-- **Power:** OpenSTA 2.7.0, cùng clock **25 MHz**, global activity **0,1**, duty **0,5**, không nạp VCD/SAIF. TT: 25 °C/1,80 V; SS: 100 °C/1,60 V; FF: −40 °C/1,95 V. Giữ riêng các số này với power lịch sử ở mục 3.2 vì giả định activity/phương pháp khác nhau.
-- **Max Baudrate:** bản RTL core được kiểm thử đạt **1.562.500 baud**, 8N1 tại clock 25 MHz, `BAUD=0x0001`; chu kỳ bit **640 ns**. Questa kiểm tra **1.025 khung TX**, **1.024 khung RX**, 256 giá trị byte ở 4 pha RX; **15.371 checks PASS, 0 lỗi**. Đây là một phép kiểm RTL core chung, chưa phải hai phép kiểm post-layout độc lập, chưa kiểm mọi định dạng tại mức baud này và không đại diện thông lượng SPI → UART liên tục.
-- **Macro sign-off bổ sung:** GLS có SDF **16/16 checks × 3 corner PASS**, không timing violation trong phạm vi test; Tiny Tapeout precheck **17/17 PASS**. Negative control xác nhận checker phát hiện lỗi cố ý. Checker commit: `7d2d2ef5261eb1df16d0bc342834d48a8a276881`. Các kết quả này thuộc top v24 đã lưu.
-
-**Trạng thái đóng gói:** commit README này chỉ bổ sung mô tả. Báo cáo gốc mới, testbench Max Baudrate và runner vẫn ở workspace `LAB_APB_UART`, chưa được đưa vào repo. Không thêm liên kết tương đối đến các file chưa tồn tại trong repo.
-
-### 3.5. Các bằng chứng cần bổ sung vào repo
-
-| Nội dung | Vị trí đề xuất trong repo |
+| Chỉ tiêu | Kết quả |
 |---|---|
-| Fmax/power: summary JSON, báo cáo 18 case, log, manifest SHA-256 | `sta/ppa_corners_20261218/` |
-| Runner STA/power sau khi sửa đường dẫn cho cấu trúc repo | `sta/run_ppa_corners.py` |
-| Testbench Max Baudrate và runner tương ứng | `dv/unit_tb/uart_max_baud_tb.sv`, `dv/run_max_baud.py` |
-| Kết quả Max Baudrate: `result.json`, `compile.log`, `simulation.log`, `run.do` | `dv/max_baud_results/` |
-| GLS macro, precheck và negative-control logs/manifests | `dv/macro_signoff/` |
-| Views top v24 và 5 macro để tái lập STA/GLS | `layout/hierarchical_5macro/top/final/`, `layout/hierarchical_5macro/macros/<block>/final/` |
-| Báo cáo phương pháp và kết quả bổ sung | `docs/KET_QUA_BO_SUNG_FMAX_POWER_BAUD.md`, `docs/reports/` |
-| Slide Final và PDF tương ứng, nếu công bố bài trình bày | `presentation/` |
+| [Kiểm thử RTL](docs/RX_CONFIG_GUARD.md) | 20/20 public, 108/108 hidden, seed 1. UART 8N1 đạt 1.562.500 bit/s ở 25 MHz trong mô phỏng. |
+| [STA trước PnR](sta/pre_pnr/summary.rpt) | Setup +30,9294 ns, hold −0,0962 ns |
+| [STA sau PnR](sta/post_pnr/summary.rpt) | Setup +29,0655 ns, hold +0,2099 ns. Không còn vi phạm slew/cap theo SDC layout. |
+| [Fmax và công suất](sta/post_pnr/ppa_summary.json) | 91,45 MHz theo STA. SS / TT / FF ở 25 MHz, nominal RC lần lượt 0,405462 / 0,507690 / 0,590917 mW. |
+| [Diện tích](layout/final/metrics.json) | Die 17.954,7 µm², core 16.493,3 µm², 1.232 standard cell chiếm 13.716,9 µm² |
+| DRC / LVS / antenna | 0 lỗi. Chưa chạy lại Tiny Tapeout precheck cho GDS này. |
+| GLS + SDF | [TT](dv/gls_sdf/sim_gls_tt.log), [SS](dv/gls_sdf/sim_gls_ss.log), [FF](dv/gls_sdf/sim_gls_ff.log) đều đạt 16/16, mỗi góc có 2.178 kiểm tra timing, 0 vi phạm. Còn cảnh báo cổng trống và gán trễ. |
 
-Chỉ giữ các run hoàn tất và đúng phiên bản đầu vào. Không đưa thư viện mô phỏng đã biên dịch (`work/`), WLF, UCDB, cache, ảnh preview slide, toàn bộ PDK hoặc bộ test public/hidden vào repo. Footprint macro không tương đương standard-cell area. Formal unbounded vẫn chưa hoàn tất; B1 chưa có kết quả kiểm tra SDC wrapper được xác minh.
+[9 điểm PVT/RC](sta/post_pnr/ppa_results.json) dùng [SDC layout](sta/constraints/tt_um_hust_apb_uart.sdc). Công suất ước tính với activity 0,1, duty 0,5, chưa dùng VCD/SAIF.
 
----
+### Kiểm tra bổ sung
+
+- [SDC wrapper](sta/constraints/tt_wrapper.sdc) lấy từ bộ kiểm thử. [Đối chiếu sau route](sta/wrapper_summary.csv) dùng clock lan truyền và SPEF ở 25 MHz. Setup thấp nhất +18,847918 ns, hold thấp nhất +0,023674 ns. Còn vi phạm slew, điện dung và fanout. Đây là phép kiểm tra riêng, chưa có kết quả từ hệ thống chấm của giảng viên.
+- **LEC chưa đạt.** [BMC](formal/yosys_bmc.log) PASS trong 15 chu kỳ với reset ở bước đầu. [EQY](formal/eqy.log) báo FAIL tại `pwdata.8`. [Log PDR](formal/pdr_pwdata8.log) ghi nhận thiếu `yices-smt2` khi dựng lại phản ví dụ. Chưa xác định nguyên nhân sai khác. Workflow GDS không chạy EQY.
+- [Lịch sử B4](docs/history/b4) lưu kết quả formal, ảnh placement và precheck trước khi sửa RTL.
 
 ## 4. Hướng dẫn chạy kiểm chứng & xem layout
 
@@ -217,7 +164,11 @@ Sau khi vào Nix shell, chạy tại gốc repo:
 verilator --lint-only -Wall -Irtl --top-module tt_um_hust_apb_uart rtl/*.v
 
 # Formal bounded equivalence (15 chu kỳ); subshell giữ nguyên thư mục hiện tại.
-(cd formal && yosys -s yosys_bmc.ys)
+# PDK_ROOT trỏ tới thư mục chứa sky130A. Kết quả nằm ở build/ci/.
+python3 formal/check.py --mode bmc
+python3 sta/check_wrapper.py
+# EQY cần eqy, sby và yices-smt2 để phân tích phản ví dụ
+python3 formal/check.py --mode eqy
 ```
 
 ### 4.4. Xem Layout trên WSL (OpenROAD GUI / KLayout / Magic)

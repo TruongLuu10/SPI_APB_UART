@@ -2,86 +2,88 @@ Reading pref.tcl
 
 # 2025.2
 
-# ** Note: (vsim-220) 'C:/altera/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
-# vsim -c -quiet -lib E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/b4_verification/gls_b4/work tb_b4_gls -sdfmax "/tb_b4_gls/dut=E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf" "+sdf_verbose" -do "run -all; quit -f" 
-# Start time: 21:42:56 on Nov 25,2026
+# ** Note: (vsim-220) 'D:/Quartus/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -c -onfinish stop work.tb_b4_gls -sdfmax "/tb_b4_gls/dut=E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf" "+sdf_verbose" -do "onerror {quit -code 1}; run -all; quit -code 0" 
+# Start time: 22:43:55 on Dec 19,2026
 # ** Note: (vsim-3812) Design is being optimized...
-# ** Note: (vopt-220) 'C:/altera/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5771): (vopt-2685) [TFMPC] - Too few port connections for '_1551__13'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5771): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5854): (vopt-2685) [TFMPC] - Too few port connections for 'clkload0'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5854): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5855): (vopt-2685) [TFMPC] - Too few port connections for 'clkload1'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5855): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5856): (vopt-2685) [TFMPC] - Too few port connections for 'clkload10'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5856): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5857): (vopt-2685) [TFMPC] - Too few port connections for 'clkload11'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5857): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5858): (vopt-2685) [TFMPC] - Too few port connections for 'clkload12'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5858): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5859): (vopt-2685) [TFMPC] - Too few port connections for 'clkload13'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5859): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5860): (vopt-2685) [TFMPC] - Too few port connections for 'clkload14'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5860): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5861): (vopt-2685) [TFMPC] - Too few port connections for 'clkload15'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5861): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5862): (vopt-2685) [TFMPC] - Too few port connections for 'clkload16'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5862): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5863): (vopt-2685) [TFMPC] - Too few port connections for 'clkload17'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5863): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5864): (vopt-2685) [TFMPC] - Too few port connections for 'clkload18'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5864): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5865): (vopt-2685) [TFMPC] - Too few port connections for 'clkload2'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5865): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5866): (vopt-2685) [TFMPC] - Too few port connections for 'clkload3'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5866): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5867): (vopt-2685) [TFMPC] - Too few port connections for 'clkload4'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5867): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5868): (vopt-2685) [TFMPC] - Too few port connections for 'clkload5'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5868): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5869): (vopt-2685) [TFMPC] - Too few port connections for 'clkload6'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5869): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5870): (vopt-2685) [TFMPC] - Too few port connections for 'clkload7'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5870): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5871): (vopt-2685) [TFMPC] - Too few port connections for 'clkload8'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5871): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5872): (vopt-2685) [TFMPC] - Too few port connections for 'clkload9'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5872): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5933): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5933): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5934): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_14'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5934): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5935): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_15'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5935): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5936): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_16'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5936): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5937): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_17'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5937): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5938): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_18'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5938): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5939): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_19'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5939): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5940): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_20'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5940): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5941): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_21'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5941): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5942): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_22'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5942): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5943): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_23'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5943): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5944): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_24'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5944): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5945): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_25'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5945): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5946): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_26'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5946): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5947): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_27'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5947): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5948): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_28'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5948): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5949): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_29'.  Expected 2, found 1.
-# ** Warning: E:\Lab_EDABK\TKS_slide\APB_UART_FINAL\0_apb-uart\cadance\tt_integration\cand_b4_1x1_hold_only\runs\cand_b4_1x1_hold_only\final\nl\tt_um_hust_apb_uart.nl.v(5949): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=74.
+# ** Note: (vopt-220) 'D:/Quartus/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5743): (vopt-2685) [TFMPC] - Too few port connections for '_1544__28'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5743): (vopt-2718) [TFMPC] - Missing connection for port 'LO'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5816): (vopt-2685) [TFMPC] - Too few port connections for '_1562__11'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5816): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5899): (vopt-2685) [TFMPC] - Too few port connections for 'clkload0'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5899): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5900): (vopt-2685) [TFMPC] - Too few port connections for 'clkload1'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5900): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5901): (vopt-2685) [TFMPC] - Too few port connections for 'clkload10'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5901): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5902): (vopt-2685) [TFMPC] - Too few port connections for 'clkload11'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5902): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5903): (vopt-2685) [TFMPC] - Too few port connections for 'clkload12'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5903): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5904): (vopt-2685) [TFMPC] - Too few port connections for 'clkload13'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5904): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5905): (vopt-2685) [TFMPC] - Too few port connections for 'clkload14'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5905): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5906): (vopt-2685) [TFMPC] - Too few port connections for 'clkload15'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5906): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5907): (vopt-2685) [TFMPC] - Too few port connections for 'clkload16'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5907): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5908): (vopt-2685) [TFMPC] - Too few port connections for 'clkload17'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5908): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5909): (vopt-2685) [TFMPC] - Too few port connections for 'clkload18'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5909): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5910): (vopt-2685) [TFMPC] - Too few port connections for 'clkload2'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5910): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5911): (vopt-2685) [TFMPC] - Too few port connections for 'clkload3'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5911): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5912): (vopt-2685) [TFMPC] - Too few port connections for 'clkload4'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5912): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5913): (vopt-2685) [TFMPC] - Too few port connections for 'clkload5'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5913): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5914): (vopt-2685) [TFMPC] - Too few port connections for 'clkload6'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5914): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5915): (vopt-2685) [TFMPC] - Too few port connections for 'clkload7'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5915): (vopt-2718) [TFMPC] - Missing connection for port 'Y'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5916): (vopt-2685) [TFMPC] - Too few port connections for 'clkload8'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5916): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5917): (vopt-2685) [TFMPC] - Too few port connections for 'clkload9'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5917): (vopt-2718) [TFMPC] - Missing connection for port 'X'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5980): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5980): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5981): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_12'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5981): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5982): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_13'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5982): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5983): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_14'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5983): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5984): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_15'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5984): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5985): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_16'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5985): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5986): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_17'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5986): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5987): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_18'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5987): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5988): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_19'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5988): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5989): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_20'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5989): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5990): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_21'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5990): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5991): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_22'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5991): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5992): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_23'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5992): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5993): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_24'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5993): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5994): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_25'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5994): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5995): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_26'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5995): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5996): (vopt-2685) [TFMPC] - Too few port connections for 'tt_um_hust_apb_uart_27'.  Expected 2, found 1.
+# ** Warning: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v(5996): (vopt-2718) [TFMPC] - Missing connection for port 'HI'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=76.
 # //  Questa Altera Starter FPGA Edition-64
 # //  Version 2025.2 win64 May 31 2025
 # //
@@ -96,72 +98,148 @@ Reading pref.tcl
 # // of the Customer's facilities without the express written permission of SISW,
 # // and may not be used in any way not expressly authorized by SISW.
 # //
+# Loading sv_std.std
+# Loading work.tb_b4_gls(fast)
+# Loading work.tt_um_hust_apb_uart(fast)
+# Loading work.sky130_fd_sc_hd__diode_2(fast)
+# Loading work.sky130_fd_sc_hd__inv_2(fast)
+# Loading work.sky130_fd_sc_hd__and3b_2(fast)
+# Loading work.sky130_fd_sc_hd__and2_2(fast)
+# Loading work.sky130_fd_sc_hd__a31o_2(fast)
+# Loading work.sky130_fd_sc_hd__or2_2(fast)
+# Loading work.sky130_fd_sc_hd__or4b_2(fast)
+# Loading work.sky130_fd_sc_hd__and3_2(fast)
+# Loading work.sky130_fd_sc_hd__nand2_2(fast)
+# Loading work.sky130_fd_sc_hd__nor2_2(fast)
+# Loading work.sky130_fd_sc_hd__and2b_2(fast)
+# Loading work.sky130_fd_sc_hd__nand2b_2(fast)
+# Loading work.sky130_fd_sc_hd__and4b_2(fast)
+# Loading work.sky130_fd_sc_hd__or3b_2(fast)
+# Loading work.sky130_fd_sc_hd__and4_2(fast)
+# Loading work.sky130_fd_sc_hd__a21oi_2(fast)
+# Loading work.sky130_fd_sc_hd__and4bb_2(fast)
+# Loading work.sky130_fd_sc_hd__a22o_2(fast)
+# Loading work.sky130_fd_sc_hd__nand3_2(fast)
+# Loading work.sky130_fd_sc_hd__or3_2(fast)
+# Loading work.sky130_fd_sc_hd__o21ai_2(fast)
+# Loading work.sky130_fd_sc_hd__xor2_2(fast)
+# Loading work.sky130_fd_sc_hd__a21o_2(fast)
+# Loading work.sky130_fd_sc_hd__mux2_1(fast)
+# Loading work.sky130_fd_sc_hd__o221a_2(fast)
+# Loading work.sky130_fd_sc_hd__a221o_2(fast)
+# Loading work.sky130_fd_sc_hd__o211a_2(fast)
+# Loading work.sky130_fd_sc_hd__o21a_2(fast)
+# Loading work.sky130_fd_sc_hd__a32o_2(fast)
+# Loading work.sky130_fd_sc_hd__a2bb2o_2(fast)
+# Loading work.sky130_fd_sc_hd__a311o_2(fast)
+# Loading work.sky130_fd_sc_hd__o21bai_2(fast)
+# Loading work.sky130_fd_sc_hd__nor3b_2(fast)
+# Loading work.sky130_fd_sc_hd__or4_2(fast)
+# Loading work.sky130_fd_sc_hd__xnor2_2(fast)
+# Loading work.sky130_fd_sc_hd__o22a_2(fast)
+# Loading work.sky130_fd_sc_hd__o31ai_2(fast)
+# Loading work.sky130_fd_sc_hd__a21bo_2(fast)
+# Loading work.sky130_fd_sc_hd__o41a_2(fast)
+# Loading work.sky130_fd_sc_hd__o21ba_2(fast)
+# Loading work.sky130_fd_sc_hd__a22oi_2(fast)
+# Loading work.sky130_fd_sc_hd__o2111ai_2(fast)
+# Loading work.sky130_fd_sc_hd__a211o_2(fast)
+# Loading work.sky130_fd_sc_hd__o31a_2(fast)
+# Loading work.sky130_fd_sc_hd__o32a_2(fast)
+# Loading work.sky130_fd_sc_hd__nor4_2(fast)
+# Loading work.sky130_fd_sc_hd__nor3_2(fast)
+# Loading work.sky130_fd_sc_hd__nand3b_2(fast)
+# Loading work.sky130_fd_sc_hd__nand4_2(fast)
+# Loading work.sky130_fd_sc_hd__o311a_2(fast)
+# Loading work.sky130_fd_sc_hd__a31oi_2(fast)
+# Loading work.sky130_fd_sc_hd__a211oi_2(fast)
+# Loading work.sky130_fd_sc_hd__a41o_2(fast)
+# Loading work.sky130_fd_sc_hd__dfrtp_2(fast)
+# Loading work.sky130_fd_sc_hd__dfstp_2(fast)
+# Loading work.sky130_fd_sc_hd__conb_1(fast)
+# Loading work.sky130_fd_sc_hd__dfrtp_4(fast)
+# Loading work.sky130_fd_sc_hd__buf_2(fast)
+# Loading work.sky130_fd_sc_hd__clkbuf_16(fast)
+# Loading work.sky130_fd_sc_hd__clkbuf_8(fast)
+# Loading work.sky130_fd_sc_hd__inv_6(fast)
+# Loading work.sky130_fd_sc_hd__clkinv_2(fast)
+# Loading work.sky130_fd_sc_hd__clkinv_4(fast)
+# Loading work.sky130_fd_sc_hd__clkbuf_4(fast)
+# Loading work.sky130_fd_sc_hd__bufinv_16(fast)
+# Loading work.sky130_fd_sc_hd__dlygate4sd3_1(fast)
+# Loading work.sky130_fd_sc_hd__buf_12(fast)
+# Loading work.sky130_fd_sc_hd__buf_6(fast)
+# Loading work.sky130_fd_sc_hd__clkdlybuf4s25_1(fast)
+# Loading work.sky130_fd_sc_hd__buf_4(fast)
+# Loading instances from E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf
 #
 # ******************************* SDF Annotator ********************************
 #
-# Applying SDF file "E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf" to instance "tb_b4_gls.dut".
+# Applying SDF file "E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf" to instance "tb_b4_gls.dut".
 #
 # ******************************* SDF Annotator ********************************
 #
-# Reading maximum timing from compiled SDF file "E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf".
+# Reading maximum timing from compiled SDF file "E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf".
 #
 # ******************************* SDF Annotator ********************************
 #
-# Applying SDF file "E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf" to instance "tb_b4_gls.dut".
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2838): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# Applying SDF file "E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf" to instance "tb_b4_gls.dut".
+# ** Warning: (vsim-SDF-3438) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2280): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-3438) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2285): Annotating cell drivers of INTERCONNECT source port.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2878): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2839): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_14/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2879): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_12/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2840): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_15/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2880): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_13/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2841): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_16/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2881): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_14/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2842): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_17/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2882): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_15/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2843): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_18/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2883): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_16/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2844): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_19/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2884): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_17/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2845): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_20/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2885): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_18/LO' is not connected to the destination '/tb_b4_gls/dut/uio_oe'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2846): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_21/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2886): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_19/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2847): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_22/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2887): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_20/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2848): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_23/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2888): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_21/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2849): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_24/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2889): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_22/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2850): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_25/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2890): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_23/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2851): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_26/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2891): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_24/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2852): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_27/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2892): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_25/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2853): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_28/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2893): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_26/LO' is not connected to the destination '/tb_b4_gls/dut/uio_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
-# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/cand_b4_1x1_hold_only/runs/cand_b4_1x1_hold_only/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2854): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_29/LO' is not connected to the destination '/tb_b4_gls/dut/uo_out'.
+# ** Warning: (vsim-SDF-16107) E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/github_actions/50505960968/layout/runs/ci/final/sdf/max_ss_100C_1v60/tt_um_hust_apb_uart__max_ss_100C_1v60.sdf(2894): The interconnect '/tb_b4_gls/dut/tt_um_hust_apb_uart_27/LO' is not connected to the destination '/tb_b4_gls/dut/uo_out'.
 # The interconnect request will be replaced with a port annotation at the destination.
 #
 # Summary of Verilog design objects annotated: 
 #
-#     Module path delays =       5332
-#     Pdlys using annotation order =       4804
-#     Timing checks      =       2151
-#     Tchks using annotation order =       2133
-#     Scalar MIPDs       =       2154
+#     Module path delays =       5194
+#     Pdlys using annotation order =       4766
+#     Timing checks      =       2178
+#     Tchks using annotation order =       2151
+#     Scalar MIPDs       =       2186
 #
 # ******************************************************************************
 #
 # Summary of constructs read: 
 #
-#           IOPATH =       2722
-#     INTERCONNECT =       2854
-#            SETUP =        478
-#             HOLD =        478
-#         RECOVERY =        239
-#            WIDTH =        717
-#          REMOVAL =        239
+#           IOPATH =       2712
+#     INTERCONNECT =       2877
+#            SETUP =        484
+#             HOLD =        484
+#         RECOVERY =        242
+#            WIDTH =        726
+#          REMOVAL =        242
 #
 # ******************************************************************************
 #
@@ -171,11 +249,15 @@ Reading pref.tcl
 #
 # ******************************************************************************
 # ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
-#    Time: 0 ps  Iteration: 0  Instance: /tb_b4_gls File: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/b4_verification/gls_b4/tb_b4_gls.sv
-# run -all
+#    Time: 0 ps  Iteration: 0  Instance: /tb_b4_gls File: E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/dv/gls_sdf/tb_b4_gls.sv
+# onerror {quit -code 1}
+#  Warning: onerror command for use within macro
+#  run -all
 # PASS B4_GLS checks=16 errors=0
-# ** Note: $finish    : E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/0_apb-uart/cadance/tt_integration/b4_verification/gls_b4/tb_b4_gls.sv(180)
+# ** Note: $finish    : E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/dv/gls_sdf/tb_b4_gls.sv(180)
 #    Time: 242660 ns  Iteration: 1  Instance: /tb_b4_gls
-# End time: 21:43:10 on Nov 25,2026, Elapsed time: 0:00:14
-# Errors: 0, Warnings: 91, Suppressed Errors: 566
-
+# Break at E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/dv/gls_sdf/tb_b4_gls.sv line 180
+# Stopped at E:/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/dv/gls_sdf/tb_b4_gls.sv line 180
+#  quit -code 0
+# End time: 22:44:01 on Dec 19,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 95, Suppressed Errors: 550
