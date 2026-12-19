@@ -122,7 +122,8 @@ tt_um_hust_apb_uart_github/
 ### Kiểm tra bổ sung
 
 - [SDC wrapper](sta/constraints/tt_wrapper.sdc) lấy từ bộ kiểm thử. [Đối chiếu sau route](sta/wrapper_summary.csv) dùng clock lan truyền và SPEF ở 25 MHz. Setup thấp nhất +18,847918 ns, hold thấp nhất +0,023674 ns. Còn vi phạm slew, điện dung và fanout. Đây là phép kiểm tra riêng, chưa có kết quả từ hệ thống chấm của giảng viên.
-- **LEC chưa đạt.** [BMC](formal/yosys_bmc.log) PASS trong 15 chu kỳ với reset ở bước đầu. [EQY](formal/eqy.log) báo FAIL tại `pwdata.8`. [Log PDR](formal/pdr_pwdata8.log) ghi nhận thiếu `yices-smt2` khi dựng lại phản ví dụ. Chưa xác định nguyên nhân sai khác. Workflow GDS không chạy EQY.
+- **LEC sau reset đạt 24/24 bit đầu ra.** [EQY](formal/eqy.log) chứng minh tương đương tuần tự giữa RTL và netlist sau routing cho `uo_out`, `uio_out` và `uio_oe` sau một chu kỳ `rst_n=0`. [Yosys BMC](formal/yosys_bmc.log) kiểm tra độc lập 15 chu kỳ. Cả hai dùng mô hình reset theo cạnh clock (`async2sync`).
+- Phép so sánh cũ tại `pwdata.8` còn buộc các bit trạng thái FSM trùng nhau dù tổng hợp đã đổi mã trạng thái. Cấu hình mới chỉ ghép các cổng ngoài theo tên. ABC dùng `scorr` để xác lập quan hệ nội bộ rồi chạy PDR. Khi thử đảo vị trí `uo_out[0]` và `uo_out[1]` trên bản sao netlist, EQY báo lỗi đúng hai bit này và BMC tìm được phản ví dụ.
 - [Lịch sử B4](docs/history/b4) lưu kết quả formal, ảnh placement và precheck trước khi sửa RTL.
 
 ## 4. Hướng dẫn chạy kiểm chứng & xem layout
@@ -163,11 +164,11 @@ Sau khi vào Nix shell, chạy tại gốc repo:
 # Verilator lint
 verilator --lint-only -Wall -Irtl --top-module tt_um_hust_apb_uart rtl/*.v
 
-# Formal bounded equivalence (15 chu kỳ); subshell giữ nguyên thư mục hiện tại.
+# Formal bounded equivalence (15 chu kỳ)
 # PDK_ROOT trỏ tới thư mục chứa sky130A. Kết quả nằm ở build/ci/.
 python3 formal/check.py --mode bmc
 python3 sta/check_wrapper.py
-# EQY cần eqy, sby và yices-smt2 để phân tích phản ví dụ
+# EQY dùng SBY và ABC. Log ở build/ci/formal/eqy.log.
 python3 formal/check.py --mode eqy
 ```
 

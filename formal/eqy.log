@@ -1,403 +1,105 @@
-EQY 22:39:25 [build/ci/formal/eqy] read_gold: starting process "yosys -ql build/ci/formal/eqy/gold.log build/ci/formal/eqy/gold.ys"
-EQY 22:39:25 [build/ci/formal/eqy] read_gold: finished (returncode=0)
-EQY 22:39:25 [build/ci/formal/eqy] read_gate: starting process "yosys -ql build/ci/formal/eqy/gate.log build/ci/formal/eqy/gate.ys"
-EQY 22:39:26 [build/ci/formal/eqy] read_gate: finished (returncode=0)
-EQY 22:39:26 [build/ci/formal/eqy] combine: starting process "yosys -ql build/ci/formal/eqy/combine.log build/ci/formal/eqy/combine.ys"
-EQY 22:39:26 [build/ci/formal/eqy] combine: finished (returncode=0)
-EQY 22:39:27 [build/ci/formal/eqy] partition: starting process "cd build/ci/formal/eqy; yosys -ql partition.log partition.ys"
-EQY 22:39:31 [build/ci/formal/eqy] partition: finished (returncode=0)
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.6 contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.6 contains 26 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.5 contains 21 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.4 contains 19 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.3 contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.3 contains 3 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.2 contains 3 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.2 contains 1 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.1 contains 6 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.uo_out.1 contains 1 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_spi2apb.u_datapath.apb_error contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_spi2apb.u_datapath.apb_error contains 18 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_fsm.done_value contains 8 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.tick_cnt.0 contains 12 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_stop2 contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_len.0 contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.bit_idx.0 contains 3 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.shift_reg.1 contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_enabled contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_bit contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.first_bit contains 11 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_fsm.state.0 contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.tick_cnt.0 contains 8 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_par_type contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_len.0 contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.bit_idx.0 contains 6 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.stop2_enabled contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.parity_enabled contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.commit_data contains 2 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.tx_launch_pending contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.tx_launch_pending contains 18 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.soft_rst_cnt.0 contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_rxdata.0 contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_rxdata.0 contains 7 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_ier.0 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_ier.0 contains 18 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.overrun contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.overrun contains 7 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.frame_err contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.frame_err contains 7 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_dis contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_dis contains 23 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.7 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.7 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.6 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.6 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.5 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.5 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.4 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.4 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.3 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.3 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.2 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.2 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.1 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.1 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.0 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.tx_data.0 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.stop_bits contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.stop_bits contains 23 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.start_tx contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.start_tx contains 18 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_frame_err contains 1 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_dis contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_dis contains 24 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.masked_rx_data.0 contains 2 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.masked_rx_data.0 contains 1 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.rx_busy contains 12 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_type contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_type contains 23 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_en contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.parity_en contains 23 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.internal_rst_n contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.9 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.9 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.8 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.8 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.7 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.7 contains 26 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.6 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.6 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.5 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.5 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.4 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.4 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.3 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.3 contains 26 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.2 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.2 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.1 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.1 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.11 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.11 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.10 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.10 contains 25 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.0 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_int.0 contains 26 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.3 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.3 contains 24 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.2 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.2 contains 24 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.1 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.1 contains 24 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0 contains 24 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1 contains 23 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0 contains 7 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0 contains 23 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.tx_done contains 3 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.tx_done contains 1 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.spi_miso contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.spi_miso contains 3 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.rx_done contains 13 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.rts_n contains 1 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.rts_n contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.pwdata.8 contains 3 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.pwdata.8 contains 3 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.parity_err contains 15 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.paddr.5 contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.paddr.4 contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.paddr.3 contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.paddr.2 contains 6 unused gate inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.irq contains 20 unused gold inputs.
-EQY 22:39:31 [build/ci/formal/eqy] Warning: Partition tt_um_hust_apb_uart.irq contains 1 unused gate inputs.
-EQY 22:39:34 [build/ci/formal/eqy] run: starting process "make -j4 -C build/ci/formal/eqy -f strategies.mk"
-EQY 22:39:34 [build/ci/formal/eqy] run: make: Entering directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/formal/eqy'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.irq'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.2'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.3'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.4'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.irq' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.paddr.5'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.2' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.parity_err'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.4' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.3' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.penable'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.psel'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.penable' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.psel' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.pwdata.8'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.parity_err' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.pwrite'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.rts_n'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.paddr.5' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.rx_done'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.rts_n' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.spi_miso'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.pwrite' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.tx'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.rx_done' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.tx_done'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.spi_miso' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.cts_s'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.tx' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0'..
-EQY 22:39:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.tx_done' using strategy 'sat'
-EQY 22:39:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1'..
-EQY 22:39:35 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.cts_s' using strategy 'sat'
-EQY 22:39:35 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0'..
-EQY 22:39:37 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1' using strategy 'sat'
-EQY 22:39:37 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0' using strategy 'sat'
-EQY 22:39:37 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.1'..
-EQY 22:39:37 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.2'..
-EQY 22:39:37 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0' using strategy 'sat'
-EQY 22:39:37 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.3'..
-EQY 22:39:40 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.1' using strategy 'sat'
-EQY 22:39:40 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.0'..
-EQY 22:39:40 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.2' using strategy 'sat'
-EQY 22:39:40 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.1'..
-EQY 22:39:40 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.3' using strategy 'sat'
-EQY 22:39:40 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.10'..
-EQY 22:39:43 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.0' using strategy 'sat'
-EQY 22:39:43 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.11'..
-EQY 22:39:43 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.1' using strategy 'sat'
-EQY 22:39:43 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.2'..
-EQY 22:39:43 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.10' using strategy 'sat'
-EQY 22:39:43 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.3'..
-EQY 22:39:46 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.pwdata.8' using strategy 'sat'
-EQY 22:39:46 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.4'..
-EQY 22:39:46 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.11' using strategy 'sat'
-EQY 22:39:46 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.5'..
-EQY 22:39:46 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.2' using strategy 'sat'
-EQY 22:39:46 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.6'..
-EQY 22:39:46 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.3' using strategy 'sat'
-EQY 22:39:47 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.7'..
-EQY 22:39:49 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.4' using strategy 'sat'
-EQY 22:39:49 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.8'..
-EQY 22:39:49 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.5' using strategy 'sat'
-EQY 22:39:49 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.9'..
-EQY 22:39:49 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.6' using strategy 'sat'
-EQY 22:39:49 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.internal_rst_n'..
-EQY 22:39:50 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.7' using strategy 'sat'
-EQY 22:39:50 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.parity_en'..
-EQY 22:39:51 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.internal_rst_n' using strategy 'sat'
-EQY 22:39:51 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.parity_type'..
-EQY 22:39:52 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.8' using strategy 'sat'
-EQY 22:39:52 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.rx_busy'..
-EQY 22:39:53 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_int.9' using strategy 'sat'
-EQY 22:39:53 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.rx_dis'..
-EQY 22:39:53 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.parity_en' using strategy 'sat'
-EQY 22:39:53 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.rx_frame_err'..
-EQY 22:39:53 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.rx_frame_err' using strategy 'sat'
-EQY 22:39:53 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.rx_valid'..
-EQY 22:39:53 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.rx_valid' using strategy 'sat'
-EQY 22:39:53 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.start_tx'..
-EQY 22:39:54 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.rx_busy' using strategy 'sat'
-EQY 22:39:54 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.stop_bits'..
-EQY 22:39:54 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.parity_type' using strategy 'sat'
-EQY 22:39:54 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tick'..
-EQY 22:39:55 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tick' using strategy 'sat'
-EQY 22:39:55 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.0'..
-EQY 22:39:56 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.rx_dis' using strategy 'sat'
-EQY 22:39:56 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.1'..
-EQY 22:39:56 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.start_tx' using strategy 'sat'
-EQY 22:39:56 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.2'..
-EQY 22:39:57 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.stop_bits' using strategy 'sat'
-EQY 22:39:57 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.3'..
-EQY 22:39:58 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.0' using strategy 'sat'
-EQY 22:39:58 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.4'..
-EQY 22:39:59 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.1' using strategy 'sat'
-EQY 22:39:59 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.5'..
-EQY 22:39:59 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.2' using strategy 'sat'
-EQY 22:39:59 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.6'..
-EQY 22:40:00 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.3' using strategy 'sat'
-EQY 22:40:00 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.7'..
-EQY 22:40:01 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.4' using strategy 'sat'
-EQY 22:40:01 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.tx_dis'..
-EQY 22:40:02 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.5' using strategy 'sat'
-EQY 22:40:02 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.frame_err'..
-EQY 22:40:03 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.6' using strategy 'sat'
-EQY 22:40:03 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.overrun'..
-EQY 22:40:03 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_data.7' using strategy 'sat'
-EQY 22:40:03 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_ier.0'..
-EQY 22:40:04 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.frame_err' using strategy 'sat'
-EQY 22:40:04 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_rxdata.0'..
-EQY 22:40:04 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.tx_dis' using strategy 'sat'
-EQY 22:40:04 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.reset_release_hold'..
-EQY 22:40:04 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.reset_release_hold' using strategy 'sat'
-EQY 22:40:04 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.soft_rst_cnt.0'..
-EQY 22:40:05 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.overrun' using strategy 'sat'
-EQY 22:40:05 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.tx_launch_pending'..
-EQY 22:40:06 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.soft_rst_cnt.0' using strategy 'sat'
-EQY 22:40:06 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_baud_gen.acc.0'..
-EQY 22:40:06 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_baud_gen.acc.0' using strategy 'sat'
-EQY 22:40:06 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_baud_gen.cnt.0'..
-EQY 22:40:06 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_ier.0' using strategy 'sat'
-EQY 22:40:06 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.commit_data'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.commit_data' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.parity_enabled'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_baud_gen.cnt.0' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.rx_sample'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.r_rxdata.0' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.stop2_enabled'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.rx_sample' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.bit_idx.0'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.parity_enabled' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_len.0'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.stop2_enabled' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_par_type'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_len.0' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.idle_high_seen'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.frame_par_type' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.masked_rx_data.0'..
-EQY 22:40:07 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.idle_high_seen' using strategy 'sat'
-EQY 22:40:07 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.rx_armed'..
-EQY 22:40:08 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.rx_armed' using strategy 'sat'
-EQY 22:40:08 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.rx_sync2_d'..
-EQY 22:40:08 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_apb_regs.tx_launch_pending' using strategy 'sat'
-EQY 22:40:08 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.rx_sync_valid.1'..
-EQY 22:40:08 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.rx_sync2_d' using strategy 'sat'
-EQY 22:40:08 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.tick_cnt.0'..
-EQY 22:40:08 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.rx_sync_valid.1' using strategy 'sat'
-EQY 22:40:08 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_fsm.state.0'..
-EQY 22:40:09 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.bit_idx.0' using strategy 'sat'
-EQY 22:40:09 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.first_bit'..
-EQY 22:40:09 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_fsm.state.0' using strategy 'sat'
-EQY 22:40:09 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_bit'..
-EQY 22:40:09 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.first_bit' using strategy 'sat'
-EQY 22:40:09 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_enabled'..
-EQY 22:40:09 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_bit' using strategy 'sat'
-EQY 22:40:09 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.bit_idx.0'..
-EQY 22:40:09 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.parity_enabled' using strategy 'sat'
-EQY 22:40:09 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_len.0'..
-EQY 22:40:10 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.tick_cnt.0' using strategy 'sat'
-EQY 22:40:10 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_stop2'..
-EQY 22:40:10 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_len.0' using strategy 'sat'
-EQY 22:40:10 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.shift_reg.1'..
-EQY 22:40:10 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.frame_stop2' using strategy 'sat'
-EQY 22:40:10 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.tick_cnt.0'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.shift_reg.1' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_fsm.done_value'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_rx.u_datapath.masked_rx_data.0' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_fsm.state.0'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_fsm.done_value' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_spi2apb.cs_sync'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_spi2apb.cs_sync' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.apb_error'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.bit_idx.0' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.command_next.0'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.command_next.0' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.cs_prev'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.cs_prev' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.sclk_prev'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.sclk_prev' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.sclk_sync'..
-EQY 22:40:11 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.sclk_sync' using strategy 'sat'
-EQY 22:40:11 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.0'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.0' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.1'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_fsm.state.0' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.2'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.1' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.3'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.2' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.4'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_apb_uart_core.u_uart_tx.u_datapath.tick_cnt.0' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.5'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.3' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.6'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.4' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.7'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.5' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.0'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.6' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.1'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.7' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.2'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.0' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.3'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.1' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.4'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.2' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.5'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.3' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.6'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.4' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.7'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.5' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.0'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.6' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.1'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.7' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.2'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.1' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.3'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.2' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.4'..
-EQY 22:40:12 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.3' using strategy 'sat'
-EQY 22:40:12 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.5'..
-EQY 22:40:13 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.4' using strategy 'sat'
-EQY 22:40:13 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.6'..
-EQY 22:40:13 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.5' using strategy 'sat'
-EQY 22:40:13 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.7'..
-EQY 22:40:13 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.7' using strategy 'sat'
-EQY 22:40:13 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.pwdata.8'..
-EQY 22:40:14 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.u_spi2apb.u_datapath.apb_error' using strategy 'sat'
-EQY 22:40:14 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.0' using strategy 'sat'
-EQY 22:40:14 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0'..
-EQY 22:40:14 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1'..
-EQY 22:40:14 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.6' using strategy 'sat'
-EQY 22:40:14 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0'..
-EQY 22:40:15 [build/ci/formal/eqy] run: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
-EQY 22:40:15 [build/ci/formal/eqy] run: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-EQY 22:40:15 [build/ci/formal/eqy] run: engine_0 (abc pdr) returned FAIL
-EQY 22:40:15 [build/ci/formal/eqy] run: engine_0 did not produce any traces
-EQY 22:40:15 [build/ci/formal/eqy] run: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
-EQY 22:40:15 [build/ci/formal/eqy] run: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-EQY 22:40:15 [build/ci/formal/eqy] run: engine_0 (abc pdr) returned FAIL
-EQY 22:40:15 [build/ci/formal/eqy] run: engine_0 did not produce any traces
-EQY 22:40:15 [build/ci/formal/eqy] run: Execution of strategy 'pdr' on partition 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1' encountered an error.
-EQY 22:40:15 [build/ci/formal/eqy] run: More details can be found in 'build/ci/formal/eqy/strategies/tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1/pdr/tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1/logfile.txt'.
-EQY 22:40:15 [build/ci/formal/eqy] run: Execution of strategy 'pdr' on partition 'tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0' encountered an error.
-EQY 22:40:15 [build/ci/formal/eqy] run: More details can be found in 'build/ci/formal/eqy/strategies/tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0/pdr/tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0/logfile.txt'.
-EQY 22:40:15 [build/ci/formal/eqy] run: make: *** [strategies.mk:1380: strategies/tt_um_hust_apb_uart.u_apb_uart_core.data_bits.1/pdr/status] Error 1
-EQY 22:40:15 [build/ci/formal/eqy] run: make: *** Waiting for unfinished jobs....
-EQY 22:40:15 [build/ci/formal/eqy] run: make: *** [strategies.mk:1394: strategies/tt_um_hust_apb_uart.u_apb_uart_core.data_bits.0/pdr/status] Error 1
-EQY 22:40:15 [build/ci/formal/eqy] run: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
-EQY 22:40:15 [build/ci/formal/eqy] run: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-EQY 22:40:15 [build/ci/formal/eqy] run: engine_0 (abc pdr) returned FAIL
-EQY 22:40:15 [build/ci/formal/eqy] run: engine_0 did not produce any traces
-EQY 22:40:15 [build/ci/formal/eqy] run: Execution of strategy 'pdr' on partition 'tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0' encountered an error.
-EQY 22:40:15 [build/ci/formal/eqy] run: More details can be found in 'build/ci/formal/eqy/strategies/tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0/pdr/tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0/logfile.txt'.
-EQY 22:40:15 [build/ci/formal/eqy] run: make: *** [strategies.mk:1366: strategies/tt_um_hust_apb_uart.u_apb_uart_core.div_frac.0/pdr/status] Error 1
-EQY 22:40:16 [build/ci/formal/eqy] run: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
-EQY 22:40:16 [build/ci/formal/eqy] run: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
-EQY 22:40:16 [build/ci/formal/eqy] run: engine_0 (abc pdr) returned FAIL
-EQY 22:40:16 [build/ci/formal/eqy] run: engine_0 did not produce any traces
-EQY 22:40:16 [build/ci/formal/eqy] run: Execution of strategy 'pdr' on partition 'tt_um_hust_apb_uart.pwdata.8' encountered an error.
-EQY 22:40:16 [build/ci/formal/eqy] run: More details can be found in 'build/ci/formal/eqy/strategies/tt_um_hust_apb_uart.pwdata.8/pdr/tt_um_hust_apb_uart.pwdata.8/logfile.txt'.
-EQY 22:40:16 [build/ci/formal/eqy] run: make: *** [strategies.mk:1506: strategies/tt_um_hust_apb_uart.pwdata.8/pdr/status] Error 1
-EQY 22:40:16 [build/ci/formal/eqy] run: make: Leaving directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/formal/eqy'
-EQY 22:40:16 [build/ci/formal/eqy] run: finished (returncode=2)
-ERROR: A problem occurred during equivalence check.
+EQY 22:56:26 [build/ci/formal/eqy] read_gold: starting process "yosys -ql build/ci/formal/eqy/gold.log build/ci/formal/eqy/gold.ys"
+EQY 22:56:27 [build/ci/formal/eqy] read_gold: finished (returncode=0)
+EQY 22:56:27 [build/ci/formal/eqy] read_gate: starting process "yosys -ql build/ci/formal/eqy/gate.log build/ci/formal/eqy/gate.ys"
+EQY 22:56:28 [build/ci/formal/eqy] read_gate: finished (returncode=0)
+EQY 22:56:28 [build/ci/formal/eqy] combine: starting process "yosys -ql build/ci/formal/eqy/combine.log build/ci/formal/eqy/combine.ys"
+EQY 22:56:29 [build/ci/formal/eqy] combine: finished (returncode=0)
+EQY 22:56:29 [build/ci/formal/eqy] partition: starting process "cd build/ci/formal/eqy; yosys -ql partition.log partition.ys"
+EQY 22:56:30 [build/ci/formal/eqy] partition: finished (returncode=0)
+EQY 22:56:31 [build/ci/formal/eqy] run: starting process "make -j4 -C build/ci/formal/eqy -f strategies.mk"
+EQY 22:56:31 [build/ci/formal/eqy] run: make: Entering directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/formal/eqy'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.0'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.1'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.2'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.3'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.0' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.4'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.1' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.5'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.2' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.6'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.3' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_oe.7'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.4' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.0'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.5' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.6' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.1'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.2'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_oe.7' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.3'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.0' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.1' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.4'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.5'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.3' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.2' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.6'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uio_out.7'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.4' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.5' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.0'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.1'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.6' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uio_out.7' using strategy 'sat'
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.2'..
+EQY 22:56:31 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.3'..
+EQY 22:56:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.1' using strategy 'sat'
+EQY 22:56:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.4'..
+EQY 22:56:34 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.3' using strategy 'sat'
+EQY 22:56:34 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.5'..
+EQY 22:56:35 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.0' using strategy 'sat'
+EQY 22:56:35 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.6'..
+EQY 22:56:35 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.2' using strategy 'sat'
+EQY 22:56:35 [build/ci/formal/eqy] run: Running strategy 'sat' on 'tt_um_hust_apb_uart.uo_out.7'..
+EQY 22:56:35 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.7' using strategy 'sat'
+EQY 22:56:35 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.0'..
+EQY 22:56:37 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.4' using strategy 'sat'
+EQY 22:56:37 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.1'..
+EQY 22:56:38 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.5' using strategy 'sat'
+EQY 22:56:38 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.2'..
+EQY 22:56:38 [build/ci/formal/eqy] run: Could not prove equivalence of partition 'tt_um_hust_apb_uart.uo_out.6' using strategy 'sat'
+EQY 22:56:38 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.3'..
+EQY 22:56:40 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.1' using strategy 'pdr'
+EQY 22:56:40 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.4'..
+EQY 22:56:40 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.0' using strategy 'pdr'
+EQY 22:56:40 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.5'..
+EQY 22:56:42 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.3' using strategy 'pdr'
+EQY 22:56:42 [build/ci/formal/eqy] run: Running strategy 'pdr' on 'tt_um_hust_apb_uart.uo_out.6'..
+EQY 22:56:43 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.2' using strategy 'pdr'
+EQY 22:56:43 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.4' using strategy 'pdr'
+EQY 22:56:44 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.5' using strategy 'pdr'
+EQY 22:56:45 [build/ci/formal/eqy] run: Proved equivalence of partition 'tt_um_hust_apb_uart.uo_out.6' using strategy 'pdr'
+EQY 22:56:45 [build/ci/formal/eqy] run: make -f strategies.mk summary
+EQY 22:56:45 [build/ci/formal/eqy] run: make[1]: Entering directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/formal/eqy'
+EQY 22:56:45 [build/ci/formal/eqy] run: make[1]: Leaving directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/formal/eqy'
+EQY 22:56:45 [build/ci/formal/eqy] run: make: Leaving directory '/mnt/e/Lab_EDABK/TKS_slide/APB_UART_FINAL/tt_um_hust_apb_uart_github/build/ci/formal/eqy'
+EQY 22:56:45 [build/ci/formal/eqy] run: finished (returncode=0)
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.7
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.6
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.5
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.4
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.3
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.2
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.1
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uo_out.0
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.7
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.6
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.5
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.4
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.3
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.2
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.1
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_out.0
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.7
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.6
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.5
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.4
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.3
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.2
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.1
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved equivalence of partition tt_um_hust_apb_uart.uio_oe.0
+EQY 22:56:45 [build/ci/formal/eqy] Successfully proved designs equivalent
+EQY 22:56:45 [build/ci/formal/eqy] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:19 (19)
+EQY 22:56:45 [build/ci/formal/eqy] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:49 (49)
+EQY 22:56:45 [build/ci/formal/eqy] DONE (PASS, rc=0)

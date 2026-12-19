@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'rtl/**'
+      - 'formal/check.py'
+      - 'formal/flat.eqy'
+      - 'formal/yosys_bmc.ys'
       - 'layout/config.json'
       - 'sta/constraints/**'
       - 'ci/metrics.py'
@@ -48,6 +51,12 @@ jobs:
         run: |
           nix develop github:librelane/librelane/8494d4fea0ddd9bee12ea5e42a38b59438c2b128 \
             --command python3 ci/measure_ppa.py --run-dir layout/runs/ci --out build/ci/ppa
+      - name: Check RTL against the freshly routed netlist
+        run: |
+          for mode in bmc eqy; do
+            nix develop github:librelane/librelane/8494d4fea0ddd9bee12ea5e42a38b59438c2b128 \
+              --command python3 formal/check.py --mode "$mode" --final layout/runs/ci/final
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,6 +69,7 @@ jobs:
             layout/runs/ci/*-openroad-stapostpnr/**/power.rpt
             layout/runs/ci/*-yosys-synthesis/reports/stat.rpt
             build/ci/ppa/
+            build/ci/formal/*.log
             layout/runs/ci/*-openroad-stapostpnr/**/checks.rpt
             layout/runs/ci/*-openroad-stapostpnr/summary.rpt
             layout/runs/ci/*.log

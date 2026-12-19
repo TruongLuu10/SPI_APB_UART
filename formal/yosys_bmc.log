@@ -1593,8 +1593,8 @@ Ignoring cell sky130_fd_sc_hd__sdlclkp_2 with missing function on output GCLK.
 Ignoring cell sky130_fd_sc_hd__sdlclkp_4 with missing function on output GCLK.
 Imported 422 cell types from liberty file.
 
-18. Executing Verilog-2005 frontend: build/ci/github_actions/50344419514/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v
-Parsing Verilog input from `build/ci/github_actions/50344419514/layout/runs/ci/final/nl/tt_um_hust_apb_uart.nl.v' to AST representation.
+18. Executing Verilog-2005 frontend: layout/final/nl/tt_um_hust_apb_uart.nl.v
+Parsing Verilog input from `layout/final/nl/tt_um_hust_apb_uart.nl.v' to AST representation.
 Generating RTLIL representation for module `\tt_um_hust_apb_uart'.
 Successfully finished Verilog frontend.
 
@@ -2962,6 +2962,6 @@ SAT proof finished - no model found: SUCCESS!
                  \____ $$$|__/|________/|__/|_______/|__/
                        \__/                              
 
-End of script. Logfile hash: f10da92287, CPU: user 2.73s system 0.34s, MEM: 328.27 MB peak
+End of script. Logfile hash: a8f3c6f53e, CPU: user 3.29s system 0.40s, MEM: 328.39 MB peak
 Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
-Time spent: 63% 1x sat (1 sec), 9% 16x opt_clean (0 sec), ...
+Time spent: 65% 1x sat (2 sec), 9% 16x opt_clean (0 sec), ...

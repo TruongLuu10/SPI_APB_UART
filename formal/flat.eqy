@@ -1,10 +1,15 @@
+# Initialize each design with one reset clock. Match only ports because
+# synthesis recodes FSMs. ABC finds internal correspondences by induction.
 [options]
-splitnets on
+splitnets off
 
 [gold]
 read_verilog rtl/*.v
 prep -top tt_um_hust_apb_uart -flatten
 async2sync
+opt -fast
+sim -clock clk -resetn rst_n -rstlen 1 -n 1 -w
+rename -hide w:*
 
 [gate]
 read_liberty -ignore_miss_func "@LIB@"
@@ -13,12 +18,15 @@ delete t:sky130_fd_sc_hd__fill_* t:sky130_fd_sc_hd__decap_* t:sky130_fd_sc_hd__t
 prep -top tt_um_hust_apb_uart -flatten
 async2sync
 opt -fast
+sim -clock clk -resetn rst_n -rstlen 1 -n 1 -w
+rename -hide w:*
+opt -fast
 
 [strategy sat]
 use sat
-depth 10
+depth 3
 
 [strategy pdr]
 use sby
-engine abc pdr
-timeout 60
+engine abc scorr -F 2; pdr
+timeout 120
