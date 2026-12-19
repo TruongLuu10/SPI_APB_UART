@@ -53,14 +53,11 @@ jobs:
         with:
           name: sky130-macro
           path: |
-            layout/runs/ci/final/gds/
-            layout/runs/ci/final/lef/
-            layout/runs/ci/final/metrics.json
+            layout/runs/ci/final/
             layout/runs/ci/resolved.json
-            layout/runs/ci/final/nl/
-            layout/runs/ci/final/spef/
-            layout/runs/ci/final/sdf/
-            layout/runs/ci/final/sdc/
+            layout/runs/ci/*-openroad-staprepnr/**/summary.rpt
+            layout/runs/ci/*-openroad-staprepnr/**/power.rpt
+            layout/runs/ci/*-openroad-stapostpnr/**/power.rpt
             layout/runs/ci/*-yosys-synthesis/reports/stat.rpt
             build/ci/ppa/
             layout/runs/ci/*-openroad-stapostpnr/**/checks.rpt
